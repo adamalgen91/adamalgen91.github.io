@@ -1,0 +1,1632 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>SimbaTeam | استوديو الرسائل والبطاقات التفاعلية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,700;1,700&family=Aref+Ruqaa:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --theme: #ff1e56;
+    --theme-glow: rgba(255, 30, 86, 0.45);
+    --theme-soft: rgba(255, 30, 86, 0.14);
+    --bg: #07070c;
+    --card: rgba(15, 15, 25, 0.94);
+    --border: rgba(255, 255, 255, 0.12);
+    --text: #ffffff;
+    --muted: #9ca3af;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    overflow-x: hidden;
+  }
+
+  body {
+    font-family: 'Cairo', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    position: relative;
+  }
+
+  #bg-canvas, #fx-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+  }
+  #bg-canvas { z-index: 0; }
+  #fx-canvas { z-index: 60; }
+
+  .glow-orb {
+    position: fixed;
+    width: clamp(220px, 40vw, 450px);
+    height: clamp(220px, 40vw, 450px);
+    border-radius: 50%;
+    background: radial-gradient(circle, var(--theme-glow) 0%, transparent 70%);
+    filter: blur(75px);
+    z-index: 0;
+    pointer-events: none;
+    transition: background 0.4s ease;
+  }
+  .orb-top { top: -110px; right: -90px; }
+  .orb-bottom { bottom: -120px; left: -90px; }
+
+  .app-shell {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: min(1140px, 95vw);
+    margin: 0 auto;
+    padding: clamp(14px, 3vw, 32px) clamp(10px, 2.5vw, 24px) clamp(56px, 8vw, 90px);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  .top-brand {
+    text-align: center;
+    margin-bottom: clamp(16px, 3vw, 26px);
+  }
+  .brand-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 16px;
+    border-radius: 999px;
+    background: var(--theme-soft);
+    border: 1px solid var(--theme);
+    font-size: clamp(0.76rem, 1.4vw, 0.9rem);
+    font-weight: 800;
+    box-shadow: 0 0 22px var(--theme-glow);
+    margin-bottom: 10px;
+  }
+  .main-heading {
+    font-size: clamp(1.45rem, 3.6vw, 2.5rem);
+    font-weight: 900;
+    line-height: 1.25;
+    background: linear-gradient(135deg, #ffffff 20%, var(--theme) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .sub-tagline {
+    color: var(--muted);
+    font-size: clamp(0.82rem, 1.6vw, 0.98rem);
+    margin-top: 6px;
+  }
+
+  .panel {
+    width: 100%;
+    max-width: 780px;
+    margin: 0 auto;
+    background: var(--card);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: clamp(18px, 3vw, 28px);
+    padding: clamp(16px, 3.5vw, 30px) clamp(14px, 3vw, 28px);
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.72), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
+  }
+
+  @media (min-width: 900px) {
+    .builder-wide { max-width: 1060px; }
+    .two-col-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 24px;
+      align-items: start;
+    }
+  }
+
+  .hidden { display: none !important; }
+
+  .mode-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+  }
+
+  .mode-card {
+    background: linear-gradient(160deg, rgba(255, 255, 255, 0.05), rgba(255, 255, 255, 0.01));
+    border: 1.5px solid var(--border);
+    border-radius: 20px;
+    padding: 20px 14px;
+    color: #fff;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .mode-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--theme);
+    box-shadow: 0 14px 32px var(--theme-glow);
+  }
+  .mode-emoji { font-size: clamp(2rem, 4vw, 2.7rem); display: block; margin-bottom: 8px; }
+  .mode-card h3 { font-size: clamp(1rem, 1.8vw, 1.18rem); font-weight: 800; margin-bottom: 5px; }
+  .mode-card p { font-size: 0.82rem; color: var(--muted); line-height: 1.5; }
+
+  .progress-row {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 20px;
+  }
+  .progress-seg {
+    flex: 1;
+    height: 6px;
+    border-radius: 99px;
+    background: rgba(255, 255, 255, 0.1);
+    transition: all 0.3s ease;
+  }
+  .progress-seg.done {
+    background: var(--theme);
+    box-shadow: 0 0 12px var(--theme);
+  }
+
+  .step-heading { font-size: clamp(1.15rem, 2.4vw, 1.45rem); font-weight: 800; margin-bottom: 6px; }
+  .step-desc { font-size: clamp(0.82rem, 1.5vw, 0.94rem); color: var(--muted); margin-bottom: 18px; }
+
+  .field-box { margin-bottom: 16px; }
+  .label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+  .field-label {
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: #e5e7eb;
+  }
+  .req-tag {
+    color: #fb7185;
+    font-size: 0.78rem;
+    margin-right: 6px;
+  }
+
+  .pill-btn {
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.24), var(--theme-soft));
+    border: 1px solid var(--theme);
+    color: #fff;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-family: 'Cairo', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .pill-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 0 14px var(--theme-glow);
+  }
+
+  .field-input, .field-textarea, .field-select {
+    width: 100%;
+    background: rgba(0, 0, 0, 0.48);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px 15px;
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-size: clamp(0.9rem, 1.6vw, 1rem);
+    outline: none;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  .field-select option { background: #12121d; color: #fff; }
+  .field-input:focus, .field-textarea:focus, .field-select:focus {
+    border-color: var(--theme);
+    box-shadow: 0 0 0 3px var(--theme-soft);
+  }
+  .field-textarea { min-height: 125px; resize: vertical; line-height: 1.75; }
+
+  .media-hint {
+    font-size: 0.78rem;
+    color: var(--muted);
+    margin-top: 6px;
+    line-height: 1.55;
+  }
+
+  .deco-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .deco-chip {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 11px;
+    text-align: center;
+    cursor: pointer;
+    font-size: 0.98rem;
+    font-weight: 700;
+    transition: all 0.2s;
+  }
+  .deco-chip.active {
+    border-color: var(--theme);
+    background: var(--theme-soft);
+    box-shadow: 0 0 18px var(--theme-glow);
+  }
+
+  .envelope-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .env-choice {
+    min-height: 84px;
+    border-radius: 16px;
+    border: 2px solid var(--border);
+    background: rgba(255, 255, 255, 0.04);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 1.75rem;
+    padding: 8px 4px;
+    transition: all 0.2s;
+  }
+  .env-choice span { font-size: 0.72rem; margin-top: 4px; color: var(--muted); font-weight: 700; }
+  .env-choice.active {
+    border-color: var(--theme);
+    background: var(--theme-soft);
+    transform: scale(1.04);
+    box-shadow: 0 0 18px var(--theme-glow);
+  }
+
+  .palette-row {
+    display: flex;
+    gap: 11px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .swatch-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 3px solid transparent;
+    transition: transform 0.2s, border-color 0.2s;
+  }
+  .swatch-btn.active {
+    transform: scale(1.16);
+    border-color: #fff;
+    box-shadow: 0 0 15px currentColor;
+  }
+
+  .fx-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(155px, 1fr));
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .fx-option {
+    padding: 11px;
+    border-radius: 14px;
+    border: 1.5px solid var(--border);
+    background: rgba(255, 255, 255, 0.03);
+    color: #fff;
+    font-family: 'Cairo', sans-serif;
+    font-weight: 700;
+    font-size: 0.88rem;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: 0.2s;
+  }
+  .fx-option.active {
+    border-color: var(--theme);
+    background: var(--theme-soft);
+    box-shadow: 0 0 15px var(--theme-glow);
+  }
+
+  .drop-zone {
+    border: 2px dashed var(--theme);
+    border-radius: 18px;
+    padding: 18px;
+    text-align: center;
+    cursor: pointer;
+    background: var(--theme-soft);
+    transition: 0.2s;
+    margin-bottom: 16px;
+  }
+  .drop-zone:hover { opacity: 0.92; }
+  .thumb-img {
+    max-width: 140px;
+    max-height: 140px;
+    border-radius: 14px;
+    margin: 10px auto 0;
+    display: block;
+    border: 2px solid var(--theme);
+    object-fit: cover;
+  }
+
+  .social-box {
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 14px;
+    margin-bottom: 16px;
+  }
+  .social-row-inputs {
+    display: grid;
+    grid-template-columns: 1fr 1.3fr auto;
+    gap: 8px;
+    margin-top: 8px;
+  }
+  @media (max-width: 640px) {
+    .social-row-inputs { grid-template-columns: 1fr; }
+  }
+  .added-socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .social-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: var(--theme-soft);
+    border: 1px solid var(--theme);
+    font-size: 0.8rem;
+    font-weight: 700;
+  }
+  .social-chip button {
+    background: none;
+    border: none;
+    color: #fb7185;
+    font-weight: 900;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  .social-showcase {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin: 18px 0 6px;
+  }
+  .social-link-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    padding: 9px 15px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.07);
+    border: 1px solid var(--theme);
+    color: #fff;
+    text-decoration: none;
+    font-size: 0.85rem;
+    font-weight: 800;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .social-link-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 16px var(--theme-glow);
+  }
+
+  .action-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .btn {
+    flex: 1 1 160px;
+    padding: 12px 16px;
+    border-radius: 15px;
+    border: none;
+    font-family: 'Cairo', sans-serif;
+    font-size: clamp(0.88rem, 1.5vw, 0.98rem);
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .btn-main {
+    background: var(--theme);
+    color: #fff;
+    box-shadow: 0 10px 25px var(--theme-glow);
+  }
+  .btn-main:hover { transform: translateY(-2px); filter: brightness(1.08); }
+  .btn-ghost {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border: 1px solid var(--border);
+  }
+  .btn-ghost:hover { background: rgba(255, 255, 255, 0.14); }
+
+  .url-box {
+    background: rgba(0, 0, 0, 0.65);
+    border: 1.5px solid var(--theme);
+    border-radius: 14px;
+    padding: 12px;
+    margin: 14px 0;
+  }
+  .url-output {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: #38bdf8;
+    font-size: 0.85rem;
+    direction: ltr;
+    outline: none;
+  }
+  .host-tip {
+    background: rgba(245, 158, 11, 0.14);
+    border: 1px solid rgba(245, 158, 11, 0.5);
+    color: #fcd34d;
+    padding: 13px 15px;
+    border-radius: 14px;
+    font-size: 0.84rem;
+    line-height: 1.65;
+    margin-bottom: 14px;
+  }
+
+  .stage-center { text-align: center; padding: 16px 0; }
+  .hero-recipient {
+    font-family: 'Aref Ruqaa', serif;
+    font-size: clamp(1.75rem, 4.5vw, 2.7rem);
+    color: #fff;
+    text-shadow: 0 0 25px var(--theme);
+    margin-bottom: 10px;
+    animation: bobbing 3s ease-in-out infinite;
+    word-break: break-word;
+  }
+  @keyframes bobbing {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+
+  .lock-card {
+    max-width: 440px;
+    margin: 20px auto 0;
+    background: var(--card);
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+    border: 1.5px solid var(--theme);
+    border-radius: 24px;
+    padding: 24px 20px;
+    box-shadow: 0 20px 55px var(--theme-glow);
+  }
+  .lock-icon { font-size: 2.3rem; margin-bottom: 8px; }
+  .lock-err {
+    color: #fb7185;
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-top: 8px;
+    min-height: 20px;
+  }
+
+  .env-3d {
+    position: relative;
+    width: min(280px, 78vw);
+    height: min(190px, 52vw);
+    margin: 24px auto;
+    cursor: pointer;
+  }
+  .env-shell {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(145deg, #1b1b2b, #0e0e16);
+    border: 2px solid var(--theme);
+    border-radius: 18px;
+    box-shadow: 0 20px 50px var(--theme-glow);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .env-3d:hover .env-shell { transform: scale(1.05) rotate(-1deg); }
+  .env-top-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 54%;
+    background: linear-gradient(180deg, var(--theme-soft), transparent);
+    clip-path: polygon(0 0, 50% 68%, 100% 0);
+    border-top-left-radius: 16px;
+    border-top-right-radius: 16px;
+  }
+  .env-seal {
+    width: 72px;
+    height: 72px;
+    border-radius: 50%;
+    background: var(--theme);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.2rem;
+    box-shadow: 0 0 30px var(--theme);
+    animation: ringPulse 1.8s infinite;
+    z-index: 2;
+  }
+  @keyframes ringPulse {
+    0% { transform: scale(1); box-shadow: 0 0 0 0 var(--theme-glow); }
+    70% { transform: scale(1.1); box-shadow: 0 0 0 20px rgba(0, 0, 0, 0); }
+    100% { transform: scale(1); }
+  }
+  .open-prompt {
+    color: var(--muted);
+    font-size: 0.95rem;
+    margin-top: 10px;
+    font-weight: 700;
+  }
+
+  .letter-sheet {
+    width: 100%;
+    max-width: 760px;
+    margin: 0 auto;
+    background: linear-gradient(165deg, rgba(22, 22, 35, 0.96), rgba(10, 10, 16, 0.98));
+    border: 1.5px solid var(--theme);
+    border-radius: clamp(20px, 3.5vw, 30px);
+    padding: clamp(20px, 4vw, 36px) clamp(16px, 3.5vw, 28px);
+    box-shadow: 0 25px 70px var(--theme-glow);
+    animation: popSheet 0.7s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    text-align: center;
+  }
+  @keyframes popSheet {
+    from { opacity: 0; transform: scale(0.9) translateY(24px); }
+    to { opacity: 1; transform: scale(1) translateY(0); }
+  }
+  .letter-img {
+    width: 100%;
+    max-width: 340px;
+    max-height: 340px;
+    object-fit: cover;
+    border-radius: 20px;
+    border: 2px solid var(--theme);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+    margin: 0 auto 20px;
+    display: block;
+  }
+  .letter-body {
+    font-family: 'Amiri', serif;
+    font-size: clamp(1.25rem, 2.5vw, 1.65rem);
+    line-height: 2;
+    color: #f9fafb;
+    white-space: pre-wrap;
+    margin: 18px 0;
+    padding: 0 6px;
+  }
+  .letter-from {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    font-size: clamp(1rem, 1.8vw, 1.2rem);
+    font-weight: 800;
+    color: var(--theme);
+  }
+  .player-frame {
+    margin: 18px auto;
+    max-width: 560px;
+    border-radius: 18px;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    background: rgba(0, 0, 0, 0.55);
+    padding: 6px;
+  }
+  .player-frame iframe { width: 100%; border: none; display: block; border-radius: 14px; }
+  .player-frame audio, .player-frame video { width: 100%; display: block; border-radius: 14px; }
+
+  .site-footer {
+    text-align: center;
+    margin-top: 28px;
+    font-size: 0.78rem;
+    color: rgba(255, 255, 255, 0.38);
+  }
+</style>
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+<canvas id="fx-canvas"></canvas>
+<div class="glow-orb orb-top"></div>
+<div class="glow-orb orb-bottom"></div>
+
+<div class="app-shell">
+  <div class="top-brand" id="top-brand">
+    <div class="brand-pill">✨ SimbaTeam Universal Studio</div>
+    <h1 class="main-heading">استوديو الرسائل والبطاقات التفاعلية</h1>
+    <p class="sub-tagline">متجاوب بالكامل مع الهاتف والكمبيوتر • دعم كل منصات السوشيال ميديا • اقتراحات AI</p>
+  </div>
+
+  <div class="panel" id="step-0">
+    <h2 class="step-heading" style="text-align:center;">اختر نوع الرسالة أو البطاقة</h2>
+    <p class="step-desc" style="text-align:center;">رسالة حب، صلح، سنة جديدة، أو بطاقة تواصل اجتماعي شاملة</p>
+    <div class="mode-grid">
+      <button type="button" class="mode-card" data-mode="love">
+        <span class="mode-emoji">💌</span>
+        <h3>رسالة حب</h3>
+        <p>مشاعر دافئة، قلوب، فراشات، وأغنيتكم المفضلة</p>
+      </button>
+      <button type="button" class="mode-card" data-mode="apology">
+        <span class="mode-emoji">🕊️</span>
+        <h3>رسالة صلح</h3>
+        <p>اعتذار صادق، مصالحة رقيقة، ولمسة ترضي القلب</p>
+      </button>
+      <button type="button" class="mode-card" data-mode="newyear">
+        <span class="mode-emoji">🎆</span>
+        <h3>تهنئة سنة جديدة</h3>
+        <p>احتفالية، ألعاب نارية، وأمنيات العام الجديد</p>
+      </button>
+      <button type="button" class="mode-card" data-mode="social">
+        <span class="mode-emoji">🌐</span>
+        <h3>بطاقة سوشيال ميديا</h3>
+        <p>اعرض رسالة أو تهنئة مع روابط كل حساباتك العالمية</p>
+      </button>
+    </div>
+  </div>
+
+  <div class="panel hidden" id="step-1">
+    <div class="progress-row">
+      <div class="progress-seg done"></div>
+      <div class="progress-seg"></div>
+      <div class="progress-seg"></div>
+      <div class="progress-seg"></div>
+    </div>
+    <h2 class="step-heading">لمن هذه الرسالة أو البطاقة؟</h2>
+    <p class="step-desc">اكتب الاسم واختر الزخرفة المناسبة لشاشة الهاتف والكمبيوتر</p>
+
+    <div class="field-box">
+      <label class="field-label" for="recipient-name">الاسم المستهدف <span class="req-tag">* إجباري</span></label>
+      <input type="text" id="recipient-name" class="field-input" placeholder="اكتب الاسم هنا...">
+    </div>
+
+    <div id="deco-block" class="hidden">
+      <label class="field-label">اختر شكل الزخرفة:</label>
+      <div class="deco-list" id="deco-list"></div>
+    </div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-ghost" data-goto="0">رجوع</button>
+      <button type="button" class="btn btn-main" id="btn-step1-next">التالي ⬅️</button>
+    </div>
+  </div>
+
+  <div class="panel hidden" id="step-2">
+    <div class="progress-row">
+      <div class="progress-seg done"></div>
+      <div class="progress-seg done"></div>
+      <div class="progress-seg"></div>
+      <div class="progress-seg"></div>
+    </div>
+    <h2 class="step-heading">تصميم الظرف والأجواء</h2>
+    <p class="step-desc">اختر الختم، اللون الأساسي، والمؤثرات البصرية عند الفتح</p>
+
+    <label class="field-label">شكل الظرف والختم:</label>
+    <div class="envelope-grid">
+      <div class="env-choice active" data-icon="🌹">🌹<span>وردة ملكية</span></div>
+      <div class="env-choice" data-icon="💜">💜<span>ظرف بنفسجي</span></div>
+      <div class="env-choice" data-icon="💖">💖<span>ظرف وردي</span></div>
+      <div class="env-choice" data-icon="❤️">❤️<span>ظرف أحمر</span></div>
+      <div class="env-choice" data-icon="🎆">🎆<span>ختم احتفالي</span></div>
+      <div class="env-choice" data-icon="🌐">🌐<span>ختم عالمي</span></div>
+    </div>
+
+    <label class="field-label">لون الإضاءة والواجهة:</label>
+    <div class="palette-row">
+      <div class="swatch-btn active" data-color="#ff1e56" style="background:#ff1e56; color:#ff1e56;"></div>
+      <div class="swatch-btn" data-color="#a855f7" style="background:#a855f7; color:#a855f7;"></div>
+      <div class="swatch-btn" data-color="#ec4899" style="background:#ec4899; color:#ec4899;"></div>
+      <div class="swatch-btn" data-color="#06b6d4" style="background:#06b6d4; color:#06b6d4;"></div>
+      <div class="swatch-btn" data-color="#f59e0b" style="background:#f59e0b; color:#f59e0b;"></div>
+      <div class="swatch-btn" data-color="#10b981" style="background:#10b981; color:#10b981;"></div>
+    </div>
+
+    <label class="field-label">المؤثرات عند فتح الرسالة:</label>
+    <div class="fx-selector">
+      <button type="button" class="fx-option active" data-fx="butterflies">🦋 فراشات طبيعية</button>
+      <button type="button" class="fx-option" data-fx="hearts">❤️ قلوب متطايرة</button>
+      <button type="button" class="fx-option" data-fx="both">🦋+❤️ فراشات وقلوب</button>
+      <button type="button" class="fx-option" data-fx="fireworks">🎆 ألعاب نارية</button>
+    </div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-ghost" data-goto="1">رجوع</button>
+      <button type="button" class="btn btn-main" data-goto="3">متابعة ⬅️</button>
+    </div>
+  </div>
+
+  <div class="panel builder-wide hidden" id="step-3">
+    <div class="progress-row">
+      <div class="progress-seg done"></div>
+      <div class="progress-seg done"></div>
+      <div class="progress-seg done"></div>
+      <div class="progress-seg"></div>
+    </div>
+    <h2 class="step-heading">محتوى الرسالة، كلمة السر، ومنصات التواصل</h2>
+    <p class="step-desc">أضف النص، الأغنية، الصورة، وروابط السوشيال ميديا العالمية بسهولة</p>
+
+    <div class="two-col-grid">
+      <div>
+        <div class="field-box">
+          <label class="field-label" for="secret-pass">🔐 كلمة سر الرسالة <span class="req-tag">* إجباري</span></label>
+          <input type="text" id="secret-pass" class="field-input" placeholder="اكتب كلمة السر المطلوبة لفتح الرسالة...">
+        </div>
+
+        <div class="field-box">
+          <label class="field-label" for="song-url">🎵 رابط الأغنية أو الفيديو (YouTube, Spotify, SoundCloud, MP3)</label>
+          <input type="url" id="song-url" class="field-input" dir="ltr" placeholder="https://youtu.be/... أو رابط Spotify أو SoundCloud أو MP3">
+          <div class="media-hint">💡 يدعم المشغل الروابط المباشرة والمنصات الشهيرة مع زر فتح مباشر عند الحاجة.</div>
+        </div>
+
+        <div class="drop-zone" id="pic-drop-zone">
+          <div>📸 اضغط هنا لإضافة صورة تذكارية (اختياري)</div>
+          <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">يتم ضغط الصورة تلقائياً لتعمل بسلاسة على الموبايل والكمبيوتر</div>
+          <input type="file" id="pic-input" accept="image/*" class="hidden">
+          <img id="pic-preview" class="thumb-img hidden" alt="Preview">
+        </div>
+      </div>
+
+      <div>
+        <div class="field-box">
+          <div class="label-row">
+            <label class="field-label" for="letter-input">✍️ نص الرسالة: <span class="req-tag">* إجباري</span></label>
+            <button type="button" class="pill-btn" id="btn-ai-suggest">🤖 اقتراح رسالة من AI</button>
+          </div>
+          <textarea id="letter-input" class="field-textarea" placeholder="اكتب رسالتك هنا أو اضغط اقتراح رسالة من AI..."></textarea>
+        </div>
+
+        <div class="social-box">
+          <div class="label-row">
+            <label class="field-label">🌐 روابط منصات السوشيال ميديا العالمية (اختياري)</label>
+            <button type="button" class="pill-btn" id="btn-social-preset">⚡ إضافة باقة سريعة</button>
+          </div>
+          <div class="social-row-inputs">
+            <select id="social-platform" class="field-select">
+              <option value="WhatsApp|💬|https://wa.me/">WhatsApp واتساب</option>
+              <option value="Instagram|📸|https://instagram.com/">Instagram إنستغرام</option>
+              <option value="TikTok|🎵|https://tiktok.com/">TikTok تيك توك</option>
+              <option value="Facebook|📘|https://facebook.com/">Facebook فيسبوك</option>
+              <option value="X / Twitter|𝕏|https://x.com/">X (تويتر)</option>
+              <option value="YouTube|▶️|https://youtube.com/">YouTube يوتيوب</option>
+              <option value="Telegram|✈️|https://t.me/">Telegram تيليجرام</option>
+              <option value="Snapchat|👻|https://snapchat.com/add/">Snapchat سناب شات</option>
+              <option value="Discord|🎮|https://discord.com/users/">Discord ديسكورد</option>
+              <option value="LinkedIn|💼|https://linkedin.com/in/">LinkedIn لينكدإن</option>
+              <option value="Threads|🧵|https://threads.net/">Threads ثريدز</option>
+              <option value="Pinterest|📌|https://pinterest.com/">Pinterest بنترست</option>
+              <option value="Reddit|🤖|https://reddit.com/u/">Reddit ريديت</option>
+              <option value="Twitch|🟣|https://twitch.tv/">Twitch تويتش</option>
+              <option value="Kick|🟩|https://kick.com/">Kick كيك</option>
+              <option value="Spotify|🎧|https://open.spotify.com/user/">Spotify سبوتيفاي</option>
+              <option value="SoundCloud|☁️|https://soundcloud.com/">SoundCloud ساوندكلاود</option>
+              <option value="GitHub|💻|https://github.com/">GitHub جيت هب</option>
+              <option value="Roblox|🕹️|https://www.roblox.com/users/">Roblox روبلوكس</option>
+              <option value="Website|🔗|https://">رابط موقع / أخرى</option>
+            </select>
+            <input type="text" id="social-handle" class="field-input" dir="ltr" placeholder="اسم المستخدم أو الرابط الكامل">
+            <button type="button" class="btn btn-ghost" id="btn-add-social" style="flex:0 0 auto; padding:10px 14px;">+ إضافة</button>
+          </div>
+          <div class="added-socials" id="added-socials-list"></div>
+        </div>
+
+        <div class="field-box">
+          <label class="field-label" for="sender-name">👤 اسم المرسل (اختياري):</label>
+          <input type="text" id="sender-name" class="field-input" placeholder="مثال: SimbaTeam أو اسمك">
+        </div>
+      </div>
+    </div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-ghost" data-goto="2">رجوع</button>
+      <button type="button" class="btn btn-main" id="btn-create-link">إنشاء الرابط الدائم 🚀</button>
+    </div>
+  </div>
+
+  <div class="panel hidden" id="step-4">
+    <div class="progress-row">
+      <div class="progress-seg done"></div>
+      <div class="progress-seg done"></div>
+      <div class="progress-seg done"></div>
+      <div class="progress-seg done"></div>
+    </div>
+    <h2 class="step-heading" style="text-align:center;">🎉 رسالتك جاهزة ومحمية بكلمة سر!</h2>
+    <p class="step-desc" style="text-align:center;">الرابط دائم ويعمل على الهاتف والكمبيوتر بمجرد رفعه على استضافة HTTPS</p>
+
+    <div id="host-notice" class="host-tip hidden">
+      ⚠️ <strong>ملاحظة:</strong> لكي يفتح الرابط عند أي شخص عبر <code>https://</code>، ارفع ملف <code>index.html</code> على استضافة مجانية (مثل Netlify Drop أو GitHub Pages) أو ضع رابط موقعك المرفوع هنا:
+      <input type="url" id="site-base-input" class="field-input" dir="ltr" style="margin-top:8px; padding:10px; font-size:0.85rem;" placeholder="مثال: https://simba-studio.netlify.app">
+    </div>
+
+    <div class="url-box">
+      <input type="text" id="share-url-output" class="url-output" readonly>
+    </div>
+
+    <div class="action-bar">
+      <button type="button" class="btn btn-main" id="btn-copy-url">📋 نسخ الرابط</button>
+      <button type="button" class="btn btn-ghost" id="btn-preview-now">👁️ معاينة الرسالة</button>
+    </div>
+    <div class="action-bar" style="margin-top:10px;">
+      <button type="button" class="btn btn-ghost" id="btn-save-file">📥 تحميل نسخة مستقلة بالرسالة</button>
+      <button type="button" class="btn btn-ghost" data-goto="0">✨ رسالة جديدة</button>
+    </div>
+  </div>
+
+  <div class="hidden" id="viewer-root">
+    <div class="stage-center" id="lock-stage">
+      <div class="brand-pill">🔐 رسالة محمية بكلمة سر</div>
+      <h2 class="hero-recipient" id="lock-recipient-name"></h2>
+      <div class="lock-card">
+        <div class="lock-icon">🔒</div>
+        <p class="step-desc" style="margin-bottom:14px;">أدخل كلمة السر المخصصة لفتح هذه الرسالة</p>
+        <input type="password" id="unlock-pass-input" class="field-input" placeholder="اكتب كلمة السر...">
+        <div class="lock-err" id="lock-error-msg"></div>
+        <div class="action-bar" style="margin-top:10px;">
+          <button type="button" class="btn btn-main" id="btn-unlock">فتح القفل 🔓</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="stage-center hidden" id="closed-stage">
+      <div class="brand-pill" id="view-badge">💌 رسالة خاصة لك</div>
+      <h2 class="hero-recipient" id="view-name-closed"></h2>
+      <div class="env-3d" id="env-open-trigger">
+        <div class="env-shell">
+          <div class="env-top-flap"></div>
+          <div class="env-seal" id="view-seal">🌹</div>
+        </div>
+      </div>
+      <p class="open-prompt">اضغط على الظرف لفتح المفاجأة ✨</p>
+    </div>
+
+    <div class="letter-sheet hidden" id="opened-stage">
+      <h2 class="hero-recipient" id="view-name-open"></h2>
+      <img id="view-photo" class="letter-img hidden" alt="Photo">
+      <div id="view-player" class="player-frame hidden"></div>
+      <div class="letter-body" id="view-message"></div>
+      <div id="view-socials" class="social-showcase hidden"></div>
+      <div class="letter-from hidden" id="view-sender"></div>
+      <div style="margin-top:24px;">
+        <button type="button" class="btn btn-ghost" id="btn-reset-builder" style="font-size:0.85rem; padding:10px 18px;">✨ اصنع رسالة مماثلة</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="site-footer">Made by SimbaTeam • Universal Responsive & Social Studio</div>
+</div>
+
+<script>
+(function() {
+  const state = {
+    mode: 'love',
+    rawName: '',
+    decorated: '',
+    icon: '🌹',
+    color: '#ff1e56',
+    fx: 'butterflies',
+    pass: '',
+    song: '',
+    photo: '',
+    message: '',
+    sender: '',
+    socials: []
+  };
+
+  const aiTemplates = {
+    love: [
+      "إلى {name}، وجودك في حياتي هو أجمل نعمة وأصدق إحساس. معك يصبح كل يوم عادي استثنائياً، ويبقى قلبك هو مكاني المفضل دائماً ❤️✨",
+      "يا {name}، مهما مرت الأيام تبقى مكانتك في قلبي ثابتة لا تتغير. أحبك في كل تفصيلة، وأتمنى أن تبقى ضحكتك تنور أيامي دائماً 🌹🦋",
+      "إلى {name}، اخترتك من بين الجميع لأنك الأجمل والأقرب إلى روحي. شكراً لكل لحظة حلوة جمعتنا، وما زال الأجمل أمامنا بإذن الله 💖"
+    ],
+    apology: [
+      "إلى {name}، أعتذر من كل قلبي عن أي زعل أو تقصير صدر مني. مكانتك عندي أكبر من أي خلاف، ورضاك يهمني أكثر من أي شيء آخر 🕊️❤️",
+      "يا {name}، حقك عليّا لو ضايقتك بكلمة أو تصرف بدون قصد. قلبي ما يطاوعه زعلك، وأتمنى تقبل صلحنا ونرجع أحسن من الأول 🌸",
+      "إلى {name}، أنا آسف بصدق على كل لحظة خلتك تزعلي فيها. إنتِ الغالية واللي ما يعوضها شيء، ووجودك بجانبي هو الأهم دايماً 🤍✨"
+    ],
+    newyear: [
+      "كل عام وأنت بخير يا {name}، سنة جديدة مليئة بالفرح والنجاح وتحقيق كل ما تتمنينه. أتمنى أن نكون معاً في كل عام والضحكة لا تفارق وجهك 🎆✨",
+      "مع بداية سنة جديدة، أهديك أطيب الأمنيات يا {name}. ربنا يجعلها سنة خير وبركة وطمأنينة، وتكون أيامنا القادمة أجمل وأقرب 🎉💛",
+      "عام جديد سعيد يا {name}، أتمناه عاماً يليق بقلبك الطيب، مليئاً بالمفاجآت السعيدة واللحظات التي لا تُنسى 🎇🌟"
+    ],
+    social: [
+      "أهلاً بك في صفحة {name} التفاعلية! هنا ستجد أحدث أعمالي، رسائلي، وروابط حساباتي على منصات التواصل الاجتماعي العالمية 🌐✨",
+      "مرحباً بكم في مساحة {name}، يسعدني تواصلكم معي عبر المنصات الاجتماعية المرفقة ومتابعة كل جديد أولاً بأول 🚀🔥",
+      "شكراً لزيارتك صفحة {name}، اختر المنصة المفضلة لديك من الأسفل للتواصل أو متابعة المحتوى المباشر 🌟📱"
+    ]
+  };
+
+  let aiIdx = 0;
+  let encodedData = '';
+  let activeMessage = null;
+
+  function setAccentColor(hex) {
+    state.color = hex;
+    document.documentElement.style.setProperty('--theme', hex);
+    const clean = (hex || '#ff1e56').replace('#', '');
+    const r = parseInt(clean.slice(0, 2), 16) || 255;
+    const g = parseInt(clean.slice(2, 4), 16) || 30;
+    const b = parseInt(clean.slice(4, 6), 16) || 86;
+    document.documentElement.style.setProperty('--theme-glow', `rgba(${r},${g},${b},0.45)`);
+    document.documentElement.style.setProperty('--theme-soft', `rgba(${r},${g},${b},0.14)`);
+  }
+
+  function moveStep(stepNum) {
+    [0, 1, 2, 3, 4].forEach(i => {
+      const el = document.getElementById('step-' + i);
+      if (el) el.classList.add('hidden');
+    });
+    const target = document.getElementById('step-' + stepNum);
+    if (target) target.classList.remove('hidden');
+  }
+
+  function syncSelectionUI() {
+    document.querySelectorAll('.env-choice').forEach(el => {
+      el.classList.toggle('active', el.dataset.icon === state.icon);
+    });
+    document.querySelectorAll('.swatch-btn').forEach(el => {
+      el.classList.toggle('active', (el.dataset.color || '').toLowerCase() === state.color.toLowerCase());
+    });
+    document.querySelectorAll('.fx-option').forEach(el => {
+      el.classList.toggle('active', el.dataset.fx === state.fx);
+    });
+  }
+
+  function chooseMode(mode) {
+    state.mode = mode;
+    aiIdx = 0;
+    if (mode === 'newyear') {
+      setAccentColor('#f59e0b');
+      state.fx = 'fireworks';
+      state.icon = '🎆';
+    } else if (mode === 'apology') {
+      setAccentColor('#a855f7');
+      state.fx = 'butterflies';
+      state.icon = '💜';
+    } else if (mode === 'social') {
+      setAccentColor('#06b6d4');
+      state.fx = 'both';
+      state.icon = '🌐';
+    } else {
+      setAccentColor('#ff1e56');
+      state.fx = 'butterflies';
+      state.icon = '🌹';
+    }
+    syncSelectionUI();
+    moveStep(1);
+  }
+
+  function buildNameDecorations() {
+    const inputEl = document.getElementById('recipient-name');
+    const name = (inputEl ? inputEl.value : '').trim();
+    state.rawName = name;
+    const block = document.getElementById('deco-block');
+    const list = document.getElementById('deco-list');
+    if (!name) {
+      block.classList.add('hidden');
+      return;
+    }
+    block.classList.remove('hidden');
+    const elongated = name.split('').join('ـ');
+    const options = [
+      `👑 ${name} 👑`,
+      `✨🦋 ${name} 🦋✨`,
+      `❤️‍🔥 ꧁༒ ${name} ༒꧂ ❤️‍🔥`,
+      `🌸✨ ${elongated} ✨🌸`,
+      `💎 ♛ ${name} ♛ 💎`,
+      `🌐 ${name} Official`
+    ];
+    if (!state.decorated || !options.includes(state.decorated)) {
+      state.decorated = options[0];
+    }
+    list.innerHTML = '';
+    options.forEach(opt => {
+      const chip = document.createElement('div');
+      chip.className = 'deco-chip' + (opt === state.decorated ? ' active' : '');
+      chip.textContent = opt;
+      chip.addEventListener('click', () => {
+        state.decorated = opt;
+        list.querySelectorAll('.deco-chip').forEach(c => c.classList.remove('active'));
+        chip.classList.add('active');
+      });
+      list.appendChild(chip);
+    });
+  }
+
+  function goFromStep1() {
+    state.rawName = (document.getElementById('recipient-name').value || '').trim();
+    if (!state.rawName) {
+      alert('من فضلك اكتب الاسم أولاً!');
+      return;
+    }
+    moveStep(2);
+  }
+
+  function suggestMessageByAI() {
+    const pool = aiTemplates[state.mode] || aiTemplates.love;
+    const targetName = state.rawName || "حبيبي";
+    const text = pool[aiIdx % pool.length].replace(/\{name\}/g, targetName);
+    aiIdx++;
+    document.getElementById('letter-input').value = text;
+  }
+
+  function normalizeSocialUrl(prefix, rawVal) {
+    const clean = (rawVal || '').trim();
+    if (!clean) return '';
+    if (/^https?:\/\//i.test(clean)) return clean;
+    const noAt = clean.replace(/^@+/, '');
+    if (prefix === 'https://wa.me/') {
+      return prefix + noAt.replace(/[^0-9]/g, '');
+    }
+    return prefix + noAt;
+  }
+
+  function renderSocialChips() {
+    const list = document.getElementById('added-socials-list');
+    list.innerHTML = '';
+    state.socials.forEach((item, idx) => {
+      const chip = document.createElement('span');
+      chip.className = 'social-chip';
+      const label = document.createElement('span');
+      label.textContent = `${item.emoji} ${item.name}`;
+      const delBtn = document.createElement('button');
+      delBtn.type = 'button';
+      delBtn.textContent = '×';
+      delBtn.addEventListener('click', () => {
+        state.socials.splice(idx, 1);
+        renderSocialChips();
+      });
+      chip.appendChild(label);
+      chip.appendChild(delBtn);
+      list.appendChild(chip);
+    });
+  }
+
+  function addSocialLink() {
+    const sel = document.getElementById('social-platform');
+    const [name, emoji, prefix] = sel.value.split('|');
+    const raw = document.getElementById('social-handle').value.trim();
+    const fullUrl = normalizeSocialUrl(prefix, raw);
+    if (!fullUrl) {
+      alert('اكتب اسم المستخدم أو الرابط أولاً.');
+      return;
+    }
+    state.socials.push({ name, emoji, url: fullUrl });
+    document.getElementById('social-handle').value = '';
+    renderSocialChips();
+  }
+
+  function addSocialPreset() {
+    const defaults = [
+      { name: 'Instagram', emoji: '📸', url: 'https://instagram.com/' },
+      { name: 'TikTok', emoji: '🎵', url: 'https://tiktok.com/' },
+      { name: 'YouTube', emoji: '▶️', url: 'https://youtube.com/' },
+      { name: 'WhatsApp', emoji: '💬', url: 'https://wa.me/' }
+    ];
+    defaults.forEach(d => {
+      if (!state.socials.some(s => s.name === d.name)) {
+        state.socials.push(d);
+      }
+    });
+    renderSocialChips();
+  }
+
+  function onPicSelected(event) {
+    const file = event.target.files && event.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+      const img = new Image();
+      img.onload = function() {
+        const canvas = document.createElement('canvas');
+        const maxSize = 400;
+        let w = img.width, h = img.height;
+        if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+        else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+        canvas.width = w;
+        canvas.height = h;
+        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+        state.photo = canvas.toDataURL('image/jpeg', 0.6);
+        const preview = document.getElementById('pic-preview');
+        preview.src = state.photo;
+        preview.classList.remove('hidden');
+      };
+      img.src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function packData(obj) {
+    const bytes = new TextEncoder().encode(JSON.stringify(obj));
+    let bin = '';
+    for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+    return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  }
+
+  function unpackData(str) {
+    try {
+      let b64 = str.replace(/-/g, '+').replace(/_/g, '/');
+      while (b64.length % 4) b64 += '=';
+      const bin = atob(b64);
+      const bytes = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+      return JSON.parse(new TextDecoder().decode(bytes));
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function updateShareUrl() {
+    const loc = window.location;
+    const isRealHost = loc.protocol.startsWith('http') && !loc.hostname.includes('googleusercontent') && !loc.hostname.includes('localhost');
+    const notice = document.getElementById('host-notice');
+    const customBase = (document.getElementById('site-base-input').value || '').trim().replace(/\/+$/, '');
+
+    let base = '';
+    if (customBase) {
+      base = customBase;
+      notice.classList.add('hidden');
+    } else if (isRealHost) {
+      base = loc.origin + loc.pathname;
+      notice.classList.add('hidden');
+    } else {
+      base = loc.href.split('#')[0];
+      notice.classList.remove('hidden');
+    }
+    document.getElementById('share-url-output').value = `${base}#m=${encodedData}`;
+  }
+
+  function createPermanentLink() {
+    state.pass = (document.getElementById('secret-pass').value || '').trim();
+    state.song = (document.getElementById('song-url').value || '').trim();
+    state.message = (document.getElementById('letter-input').value || '').trim();
+    state.sender = (document.getElementById('sender-name').value || '').trim();
+
+    if (!state.pass) {
+      alert('تحديد كلمة السر إجباري! اكتب كلمة سر للرسالة أولاً.');
+      document.getElementById('secret-pass').focus();
+      return;
+    }
+    if (!state.message) {
+      alert('اكتب نص الرسالة أولاً!');
+      document.getElementById('letter-input').focus();
+      return;
+    }
+
+    const payload = {
+      t: state.mode,
+      n: state.decorated || state.rawName,
+      i: state.icon,
+      c: state.color,
+      f: state.fx,
+      k: state.pass,
+      u: state.song,
+      p: state.photo,
+      m: state.message,
+      s: state.sender,
+      l: state.socials
+    };
+    encodedData = packData(payload);
+    updateShareUrl();
+    moveStep(4);
+  }
+
+  function copyUrl() {
+    const input = document.getElementById('share-url-output');
+    input.select();
+    input.setSelectionRange(0, 999999);
+    if (navigator.clipboard && window.isSecureContext) {
+      navigator.clipboard.writeText(input.value).then(() => alert('✅ تم نسخ الرابط!'));
+    } else {
+      document.execCommand('copy');
+      alert('✅ تم نسخ الرابط!');
+    }
+  }
+
+  function previewNow() {
+    window.location.hash = 'm=' + encodedData;
+    loadSharedMessage();
+  }
+
+  function saveStandaloneFile() {
+    const htmlSource = document.documentElement.outerHTML.replace(
+      '<script>',
+      `<script>window.BUNDLED_MSG = "${encodedData}";`
+    );
+    const blob = new Blob(['<!DOCTYPE html>\n' + htmlSource], { type: 'text/html;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob);
+    link.download = `رسالة-إلى-${state.rawName || 'حبيبي'}.html`;
+    link.click();
+  }
+
+  function renderMediaWidget(rawUrl) {
+    if (!rawUrl) return '';
+    let url = rawUrl.trim();
+    if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+
+    const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+    if (yt) {
+      return `<iframe height="220" src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+    }
+
+    const sp = url.match(/open\.spotify\.com\/(?:intl-[a-zA-Z-]+\/)?(track|playlist|album|episode)\/([a-zA-Z0-9]+)/);
+    if (sp) {
+      return `<iframe height="152" src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+    }
+
+    if (url.includes('soundcloud.com')) {
+      return `<iframe height="166" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%23ff1e56&auto_play=true"></iframe>`;
+    }
+
+    if (/\.(mp4|webm|ogg)(\?.*)?$/i.test(url)) {
+      return `<video controls autoplay playsinline preload="metadata" src="${url}"></video>`;
+    }
+
+    return `<audio controls autoplay preload="metadata" src="${url}"></audio>
+            <div class="media-hint"><a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">فتح الرابط الأصلي للأغنية في نافذة جديدة ↗</a></div>`;
+  }
+
+  function getBadgeText(mode) {
+    if (mode === 'newyear') return '🎆 تهنئة خاصة بالسنة الجديدة';
+    if (mode === 'apology') return '🕊️ رسالة صلح من القلب';
+    if (mode === 'social') return '🌐 بطاقة سوشيال ميديا تفاعلية';
+    return '💌 رسالة حب خاصة لك';
+  }
+
+  function showClosedEnvelope() {
+    document.getElementById('lock-stage').classList.add('hidden');
+    document.getElementById('closed-stage').classList.remove('hidden');
+    document.getElementById('view-badge').textContent = getBadgeText(activeMessage.t);
+    document.getElementById('view-name-closed').textContent = activeMessage.n;
+    document.getElementById('view-seal').textContent = activeMessage.i || '🌹';
+  }
+
+  function verifyUnlockPass() {
+    if (!activeMessage) return;
+    const entered = (document.getElementById('unlock-pass-input').value || '').trim();
+    const errEl = document.getElementById('lock-error-msg');
+    if (!entered) {
+      errEl.textContent = 'من فضلك أدخل كلمة السر أولاً.';
+      return;
+    }
+    if (entered !== activeMessage.k) {
+      errEl.textContent = '❌ كلمة السر غير صحيحة، حاول مرة أخرى.';
+      return;
+    }
+    errEl.textContent = '';
+    showClosedEnvelope();
+  }
+
+  function openLetter() {
+    if (!activeMessage) return;
+    document.getElementById('closed-stage').classList.add('hidden');
+    document.getElementById('opened-stage').classList.remove('hidden');
+
+    document.getElementById('view-name-open').textContent = activeMessage.n;
+    document.getElementById('view-message').textContent = activeMessage.m;
+
+    const photoEl = document.getElementById('view-photo');
+    if (activeMessage.p) {
+      photoEl.src = activeMessage.p;
+      photoEl.classList.remove('hidden');
+    } else {
+      photoEl.classList.add('hidden');
+    }
+
+    const playerEl = document.getElementById('view-player');
+    if (activeMessage.u) {
+      playerEl.innerHTML = renderMediaWidget(activeMessage.u);
+      playerEl.classList.remove('hidden');
+    } else {
+      playerEl.classList.add('hidden');
+    }
+
+    const socialsEl = document.getElementById('view-socials');
+    socialsEl.innerHTML = '';
+    if (Array.isArray(activeMessage.l) && activeMessage.l.length) {
+      activeMessage.l.forEach(s => {
+        const a = document.createElement('a');
+        a.className = 'social-link-btn';
+        a.href = s.url;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = `${s.emoji || '🔗'} ${s.name}`;
+        socialsEl.appendChild(a);
+      });
+      socialsEl.classList.remove('hidden');
+    } else {
+      socialsEl.classList.add('hidden');
+    }
+
+    const senderEl = document.getElementById('view-sender');
+    if (activeMessage.s) {
+      senderEl.textContent = `مع كل الحب من: ${activeMessage.s} ✨`;
+      senderEl.classList.remove('hidden');
+    } else {
+      senderEl.classList.add('hidden');
+    }
+
+    launchFx(activeMessage.f || 'butterflies');
+  }
+
+  function resetToBuilder() {
+    history.replaceState(null, '', window.location.pathname);
+    window.BUNDLED_MSG = null;
+    document.getElementById('viewer-root').classList.add('hidden');
+    document.getElementById('top-brand').classList.remove('hidden');
+    moveStep(0);
+  }
+
+  function loadSharedMessage() {
+    let token = '';
+    if (window.BUNDLED_MSG) {
+      token = window.BUNDLED_MSG;
+    } else if (window.location.hash && window.location.hash.startsWith('#m=')) {
+      token = window.location.hash.slice(3);
+    }
+    if (!token) return false;
+
+    const parsed = unpackData(token);
+    if (!parsed) return false;
+
+    activeMessage = parsed;
+    setAccentColor(parsed.c || '#ff1e56');
+    state.fx = parsed.f || 'butterflies';
+
+    [0, 1, 2, 3, 4].forEach(i => document.getElementById('step-' + i).classList.add('hidden'));
+    document.getElementById('top-brand').classList.add('hidden');
+    document.getElementById('viewer-root').classList.remove('hidden');
+    document.getElementById('opened-stage').classList.add('hidden');
+
+    if (parsed.k) {
+      document.getElementById('lock-stage').classList.remove('hidden');
+      document.getElementById('closed-stage').classList.add('hidden');
+      document.getElementById('lock-recipient-name').textContent = parsed.n;
+      document.getElementById('unlock-pass-input').value = '';
+      document.getElementById('lock-error-msg').textContent = '';
+    } else {
+      showClosedEnvelope();
+    }
+    return true;
+  }
+
+  const bgCanvas = document.getElementById('bg-canvas');
+  const bgCtx = bgCanvas.getContext('2d');
+  const fxCanvas = document.getElementById('fx-canvas');
+  const fxCtx = fxCanvas.getContext('2d');
+
+  let width = 0, height = 0;
+  function syncSize() {
+    width = bgCanvas.width = fxCanvas.width = window.innerWidth || 800;
+    height = bgCanvas.height = fxCanvas.height = window.innerHeight || 600;
+  }
+  window.addEventListener('resize', syncSize);
+  syncSize();
+
+  const starField = Array.from({ length: 70 }, () => ({
+    x: Math.random() * width,
+    y: Math.random() * height,
+    r: Math.random() * 1.6 + 0.4,
+    a: Math.random(),
+    s: Math.random() * 0.015 + 0.005
+  }));
+
+  function drawSky() {
+    bgCtx.clearRect(0, 0, width, height);
+    for (const st of starField) {
+      st.a += st.s;
+      const alpha = 0.25 + Math.abs(Math.sin(st.a)) * 0.7;
+      bgCtx.fillStyle = `rgba(255,255,255,${alpha})`;
+      bgCtx.beginPath();
+      bgCtx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+      bgCtx.fill();
+    }
+    requestAnimationFrame(drawSky);
+  }
+  drawSky();
+
+  let fxItems = [];
+  let ambientButterflyTimer = 0;
+
+  function createButterfly(spawnFromEdge) {
+    const startX = spawnFromEdge ? (Math.random() < 0.5 ? -30 : width + 30) : width * (0.25 + Math.random() * 0.5);
+    const startY = spawnFromEdge ? height * (0.15 + Math.random() * 0.7) : height * (0.35 + Math.random() * 0.35);
+    const angle = Math.random() * Math.PI * 2;
+    const speed = 2.6 + Math.random() * 2.4;
+    return {
+      kind: 'butterflies',
+      x: startX,
+      y: startY,
+      vx: Math.cos(angle) * speed,
+      vy: Math.sin(angle) * speed - 0.8,
+      heading: angle,
+      flap: Math.random() * Math.PI * 2,
+      flapSpeed: 0.34 + Math.random() * 0.14,
+      turnRate: (Math.random() - 0.5) * 0.09,
+      size: 16 + Math.random() * 10,
+      life: 1.4
+    };
+  }
+
+  function launchFx(type) {
+    fxItems = [];
+    ambientButterflyTimer = 0;
+    const total = type === 'fireworks' ? 90 : 40;
+    for (let i = 0; i < total; i++) {
+      let kind = type;
+      if (type === 'both') kind = i % 2 === 0 ? 'butterflies' : 'hearts';
+      if (kind === 'butterflies') {
+        const bf = createButterfly(false);
+        bf.life = 1.6 + Math.random() * 0.8;
+        fxItems.push(bf);
+      } else if (kind === 'fireworks') {
+        fxItems.push({
+          kind,
+          x: width / 2 + (Math.random() - 0.5) * 180,
+          y: height * 0.55 + (Math.random() - 0.5) * 120,
+          vx: (Math.random() - 0.5) * 11,
+          vy: (Math.random() - 0.65) * 12,
+          size: Math.random() * 14 + 12,
+          phase: Math.random() * Math.PI * 2,
+          color: ['#ff1e56', '#ffac41', '#a855f7', '#38bdf8', '#f43f5e', '#fde047'][Math.floor(Math.random() * 6)],
+          life: 1
+        });
+      } else {
+        fxItems.push({
+          kind: 'hearts',
+          x: width / 2 + (Math.random() - 0.5) * 200,
+          y: height * 0.58 + (Math.random() - 0.5) * 100,
+          vx: (Math.random() - 0.5) * 4.8,
+          vy: -(Math.random() * 3.8 + 1.8),
+          size: Math.random() * 14 + 13,
+          phase: Math.random() * Math.PI * 2,
+          life: 1.25
+        });
+      }
+    }
+  }
+
+  function drawFx() {
+    fxCtx.clearRect(0, 0, width, height);
+    if (fxItems.length > 0) {
+      ambientButterflyTimer++;
+      if (ambientButterflyTimer % 28 === 0 && fxItems.length < 75) {
+        fxItems.push(createButterfly(true));
+      }
+    }
+    for (let i = fxItems.length - 1; i >= 0; i--) {
+      const p = fxItems[i];
+      if (p.kind === 'fireworks') {
+        p.phase += 0.18;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += 0.16;
+        p.life -= 0.012;
+        fxCtx.globalAlpha = Math.max(0, p.life);
+        fxCtx.fillStyle = p.color;
+        fxCtx.beginPath();
+        fxCtx.arc(p.x, p.y, 4, 0, Math.PI * 2);
+        fxCtx.fill();
+      } else if (p.kind === 'butterflies') {
+        p.flap += p.flapSpeed;
+        p.turnRate += (Math.random() - 0.5) * 0.018;
+        p.turnRate = Math.max(-0.11, Math.min(0.11, p.turnRate));
+        p.heading += p.turnRate;
+        const spd = 3.1 + Math.sin(p.flap * 0.5) * 0.7;
+        p.vx = Math.cos(p.heading) * spd;
+        p.vy = Math.sin(p.heading) * spd - 0.55;
+        p.x += p.vx;
+        p.y += p.vy;
+        p.life -= 0.0045;
+        if (p.x < -50) p.x = width + 40;
+        if (p.x > width + 50) p.x = -40;
+        if (p.y < -50) p.y = height + 40;
+        if (p.y > height + 50) p.y = -40;
+        const wingScale = 0.28 + Math.abs(Math.cos(p.flap)) * 0.82;
+        const tilt = Math.max(-0.35, Math.min(0.35, p.vx * 0.06));
+        fxCtx.globalAlpha = Math.min(1, Math.max(0, p.life));
+        fxCtx.save();
+        fxCtx.translate(p.x, p.y);
+        fxCtx.rotate(tilt);
+        fxCtx.scale(wingScale, 1);
+        fxCtx.font = `${p.size + 8}px serif`;
+        fxCtx.textAlign = 'center';
+        fxCtx.textBaseline = 'middle';
+        fxCtx.fillText('🦋', 0, 0);
+        fxCtx.restore();
+      } else {
+        p.phase += 0.14;
+        p.x += p.vx + Math.sin(p.phase) * 1.4;
+        p.y += p.vy;
+        p.life -= 0.008;
+        if (p.y < -40) p.y = height + 30;
+        fxCtx.globalAlpha = Math.min(1, Math.max(0, p.life));
+        fxCtx.font = `${p.size + 6}px serif`;
+        fxCtx.textAlign = 'center';
+        fxCtx.fillText('❤️', p.x, p.y);
+      }
+      if (p.life <= 0) fxItems.splice(i, 1);
+    }
+    fxCtx.globalAlpha = 1;
+    requestAnimationFrame(drawFx);
+  }
+  drawFx();
+
+  document.querySelectorAll('.mode-card').forEach(btn => {
+    btn.addEventListener('click', () => chooseMode(btn.dataset.mode));
+  });
+  document.querySelectorAll('[data-goto]').forEach(btn => {
+    btn.addEventListener('click', () => moveStep(parseInt(btn.dataset.goto, 10)));
+  });
+  document.getElementById('recipient-name').addEventListener('input', buildNameDecorations);
+  document.getElementById('btn-step1-next').addEventListener('click', goFromStep1);
+  document.querySelectorAll('.env-choice').forEach(el => {
+    el.addEventListener('click', () => {
+      state.icon = el.dataset.icon;
+      document.querySelectorAll('.env-choice').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+  document.querySelectorAll('.swatch-btn').forEach(el => {
+    el.addEventListener('click', () => {
+      setAccentColor(el.dataset.color);
+      document.querySelectorAll('.swatch-btn').forEach(s => s.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+  document.querySelectorAll('.fx-option').forEach(el => {
+    el.addEventListener('click', () => {
+      state.fx = el.dataset.fx;
+      document.querySelectorAll('.fx-option').forEach(b => b.classList.remove('active'));
+      el.classList.add('active');
+    });
+  });
+
+  document.getElementById('pic-drop-zone').addEventListener('click', () => {
+    document.getElementById('pic-input').click();
+  });
+  document.getElementById('pic-input').addEventListener('change', onPicSelected);
+  document.getElementById('btn-ai-suggest').addEventListener('click', suggestMessageByAI);
+  document.getElementById('btn-add-social').addEventListener('click', addSocialLink);
+  document.getElementById('btn-social-preset').addEventListener('click', addSocialPreset);
+  document.getElementById('btn-create-link').addEventListener('click', createPermanentLink);
+  document.getElementById('site-base-input').addEventListener('input', updateShareUrl);
+  document.getElementById('share-url-output').addEventListener('click', function() { this.select(); });
+  document.getElementById('btn-copy-url').addEventListener('click', copyUrl);
+  document.getElementById('btn-preview-now').addEventListener('click', previewNow);
+  document.getElementById('btn-save-file').addEventListener('click', saveStandaloneFile);
+
+  document.getElementById('unlock-pass-input').addEventListener('keydown', e => {
+    if (e.key === 'Enter') verifyUnlockPass();
+  });
+  document.getElementById('btn-unlock').addEventListener('click', verifyUnlockPass);
+  document.getElementById('env-open-trigger').addEventListener('click', openLetter);
+  document.getElementById('btn-reset-builder').addEventListener('click', resetToBuilder);
+
+  window.addEventListener('hashchange', loadSharedMessage);
+  loadSharedMessage();
+})();
+</script>
+</body>
+</html>
