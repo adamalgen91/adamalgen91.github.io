@@ -1,3 +1,4 @@
+<!-- Made by SimbaTeam -->
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -281,6 +282,128 @@
     box-shadow: 0 0 0 3px var(--theme-soft);
   }
   .field-textarea { min-height: 128px; resize: vertical; line-height: 1.8; }
+
+  .love-story-box {
+    background: linear-gradient(145deg, rgba(255, 30, 86, 0.08), rgba(255, 255, 255, 0.02));
+    border: 1.5px solid var(--theme);
+    border-radius: 20px;
+    padding: 16px;
+    margin-bottom: 18px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.35);
+  }
+  .love-story-title {
+    font-size: 0.98rem;
+    font-weight: 900;
+    color: #fff;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .story-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+  .gallery-thumbs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 10px;
+  }
+  .gallery-thumb-item {
+    position: relative;
+    width: 72px;
+    height: 72px;
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1.5px solid var(--theme);
+  }
+  .gallery-thumb-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+  }
+  .gallery-thumb-del {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    border: none;
+    background: rgba(0,0,0,0.75);
+    color: #fb7185;
+    font-weight: 900;
+    font-size: 0.78rem;
+    cursor: pointer;
+    line-height: 1;
+  }
+
+  .memories-showcase {
+    margin: 22px 0;
+    padding: 18px 14px;
+    border-radius: 22px;
+    background: linear-gradient(155deg, rgba(255, 30, 86, 0.1), rgba(255, 255, 255, 0.025));
+    border: 1px solid var(--theme);
+  }
+  .memories-heading {
+    font-family: 'Reem Kufi', 'Cairo', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 14px;
+    text-align: center;
+  }
+  .milestones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 10px;
+    margin-bottom: 16px;
+    text-align: right;
+  }
+  .milestone-card {
+    background: rgba(0, 0, 0, 0.45);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 16px;
+    padding: 12px 14px;
+  }
+  .milestone-label {
+    font-size: 0.76rem;
+    font-weight: 800;
+    color: var(--theme);
+    margin-bottom: 4px;
+  }
+  .milestone-val {
+    font-size: 0.92rem;
+    font-weight: 700;
+    color: #f9fafb;
+    line-height: 1.55;
+    white-space: pre-wrap;
+  }
+  .album-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .album-photo {
+    width: 100%;
+    height: 165px;
+    object-fit: cover;
+    border-radius: 16px;
+    border: 1.5px solid var(--theme);
+    box-shadow: 0 10px 24px rgba(0,0,0,0.5);
+    cursor: pointer;
+    transition: transform 0.25s ease;
+  }
+  .album-photo:hover {
+    transform: scale(1.03);
+  }
 
   .media-box {
     background: rgba(255, 255, 255, 0.03);
@@ -750,18 +873,54 @@
     font-weight: 800;
     color: var(--theme);
   }
-  .player-frame {
+
+  .player-dock {
+    width: 100%;
+    max-width: 580px;
     margin: 18px auto;
-    max-width: 560px;
     border-radius: 20px;
     overflow: hidden;
     border: 1.5px solid var(--theme);
-    background: rgba(0, 0, 0, 0.65);
+    background: rgba(10, 10, 18, 0.92);
     padding: 10px;
-    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    box-shadow: 0 12px 35px var(--theme-glow);
+    transition: all 0.35s ease;
   }
-  .player-frame iframe { width: 100%; border: none; display: block; border-radius: 14px; }
-  .player-frame audio, .player-frame video { width: 100%; display: block; border-radius: 14px; }
+  .player-dock.dock-mini {
+    max-width: 440px;
+    margin: 0 auto 18px;
+    padding: 8px 12px;
+    border-radius: 16px;
+  }
+  .player-dock.dock-mini iframe {
+    height: 95px !important;
+  }
+  .dock-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 8px;
+    font-size: 0.78rem;
+    font-weight: 800;
+    color: #e5e7eb;
+  }
+  .dock-pulse {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #34d399;
+  }
+  .dock-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #34d399;
+    box-shadow: 0 0 10px #34d399;
+    animation: ringPulse 1.4s infinite;
+  }
+  .player-dock iframe { width: 100%; border: none; display: block; border-radius: 14px; }
+  .player-dock audio, .player-dock video { width: 100%; display: block; border-radius: 14px; }
 
   .platform-card {
     padding: 16px;
@@ -782,6 +941,24 @@
     direction: ltr;
   }
 
+  .lightbox-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.88);
+    z-index: 90;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+  }
+  .lightbox-img {
+    max-width: 92vw;
+    max-height: 84vh;
+    border-radius: 20px;
+    border: 2px solid var(--theme);
+    box-shadow: 0 0 40px var(--theme-glow);
+  }
+
   .site-footer {
     text-align: center;
     margin-top: 30px;
@@ -797,11 +974,15 @@
 <div class="glow-orb orb-top"></div>
 <div class="glow-orb orb-bottom"></div>
 
+<div class="lightbox-backdrop hidden" id="lightbox-modal">
+  <img id="lightbox-img" class="lightbox-img" alt="Memory Photo">
+</div>
+
 <div class="app-shell">
   <div class="top-brand" id="top-brand">
     <div class="brand-pill">👑 SimbaTeam Royal Studio</div>
     <h1 class="main-heading">استوديو الرسائل والبطاقات التفاعلية الفاخرة</h1>
-    <p class="sub-tagline">تهاني رمضان والأعياد • حب وصلح • دعم تشغيل كل منصات العالم • رفع أغنية من جهازك</p>
+    <p class="sub-tagline">ذكريات الحب وقصتكم • رمضان والأعياد • تشغيل تلقائي للفيديو والأغنية فور دخول الرابط</p>
   </div>
 
   <div class="panel" id="step-0">
@@ -817,6 +998,11 @@
     </div>
 
     <div class="mode-grid" id="mode-grid">
+      <button type="button" class="mode-card" data-mode="love" data-cat="feelings">
+        <span class="mode-emoji">💌</span>
+        <h3>رسالة حب</h3>
+        <p>مشاعر دافئة، صور ذكرياتكم، أول كلام، أول مقابلة، واعتراف الحب</p>
+      </button>
       <button type="button" class="mode-card" data-mode="ramadan" data-cat="religious">
         <span class="mode-emoji">🌙</span>
         <h3>تهنئة رمضان</h3>
@@ -831,11 +1017,6 @@
         <span class="mode-emoji">🕋</span>
         <h3>تهنئة عيد الأضحى</h3>
         <p>مباركة بالعيد الكبير وأجمل التهاني القلبية</p>
-      </button>
-      <button type="button" class="mode-card" data-mode="love" data-cat="feelings">
-        <span class="mode-emoji">💌</span>
-        <h3>رسالة حب</h3>
-        <p>مشاعر دافئة، قلوب، فراشات، وأغنيتكم المفضلة</p>
       </button>
       <button type="button" class="mode-card" data-mode="apology" data-cat="feelings">
         <span class="mode-emoji">🕊️</span>
@@ -969,8 +1150,8 @@
       <div class="progress-seg done"></div>
       <div class="progress-seg"></div>
     </div>
-    <h2 class="step-heading">محتوى الرسالة، الأغاني، الفيديوهات، ومنصات العالم</h2>
-    <p class="step-desc">ضع رابط من أي منصة في العالم أو ارفع أغنية مباشرة من جهازك</p>
+    <h2 class="step-heading">محتوى الرسالة، ذكرياتكم، الأغاني، ومنصات العالم</h2>
+    <p class="step-desc">الأغنية أو الفيديو سيبدأ تلقائياً فور دخول المستلم إلى رابط الرسالة</p>
 
     <div class="two-col-grid">
       <div>
@@ -980,7 +1161,7 @@
         </div>
 
         <div class="media-box">
-          <label class="field-label">🎵 الموسيقى أو الفيديو المرفق (اختياري)</label>
+          <label class="field-label">🎵 الموسيقى أو الفيديو المرفق (يعمل تلقائياً عند الدخول)</label>
           <div class="media-tabs">
             <button type="button" class="media-tab-btn active" id="tab-media-link">🔗 رابط من أي منصة</button>
             <button type="button" class="media-tab-btn" id="tab-media-local">📁 رفع أغنية من جهازك</button>
@@ -1017,10 +1198,41 @@
         </div>
 
         <div class="drop-zone" id="pic-drop-zone">
-          <div>📸 اضغط هنا لإضافة صورة تذكارية (اختياري)</div>
+          <div>📸 اضغط هنا لإضافة صورة رئيسية للرسالة (اختياري)</div>
           <div style="font-size:0.78rem; color:var(--muted); margin-top:4px;">يتم ضغط الصورة تلقائياً لتعمل بسلاسة على الموبايل والكمبيوتر</div>
           <input type="file" id="pic-input" accept="image/*" class="hidden">
           <img id="pic-preview" class="thumb-img hidden" alt="Preview">
+        </div>
+
+        <div class="love-story-box" id="love-story-section">
+          <div class="love-story-title">
+            <span>💘 ذكرياتكم وقصة حبكم (اختياري في كل الأقسام ومخصص لرسالة الحب)</span>
+            <button type="button" class="pill-btn" id="btn-fill-story-sample">✨ ملء مثال رومانسي</button>
+          </div>
+
+          <div class="story-grid">
+            <div class="field-box" style="margin-bottom:8px;">
+              <label class="field-label" for="first-talk-input">💬 أول مرة اتكلمتوا فيها</label>
+              <input type="text" id="first-talk-input" class="field-input" placeholder="مثال: يوم 14 فبراير الساعة 9 مساءً...">
+            </div>
+
+            <div class="field-box" style="margin-bottom:8px;">
+              <label class="field-label" for="first-meet-input">🤝 أول مقابلة بينكم</label>
+              <input type="text" id="first-meet-input" class="field-input" placeholder="مثال: أول لقاء على الكورنيش / كافيه...">
+            </div>
+          </div>
+
+          <div class="field-box" style="margin-bottom:10px;">
+            <label class="field-label" for="confession-input">❤️ مين اعترف للتاني الأول؟</label>
+            <input type="text" id="confession-input" class="field-input" placeholder="مثال: أنا اعترفت الأول بنظرة ورسالة صريحة...">
+          </div>
+
+          <div class="drop-zone" id="memories-drop-zone" style="margin-bottom:0; padding:12px;">
+            <div>🖼️ ألبوم صور ذكرياتكم (اختر صورة أو أكثر من جهازك)</div>
+            <div style="font-size:0.74rem; color:var(--muted); margin-top:3px;">تُعرض كمعرض صور تفاعلي داخل الرسالة مع إمكانية تكبير أي صورة</div>
+            <input type="file" id="memories-input" accept="image/*" multiple class="hidden">
+            <div class="gallery-thumbs" id="memories-thumbs"></div>
+          </div>
         </div>
       </div>
 
@@ -1095,7 +1307,7 @@
       <div class="progress-seg done"></div>
     </div>
     <h2 class="step-heading" style="text-align:center;">🎉 رسالتك الفاخرة جاهزة ومحمية بكلمة سر!</h2>
-    <p class="step-desc" style="text-align:center;">الرابط يعمل على الهاتف والكمبيوتر، ويمكنك أيضاً تحميل نسخة مستقلة تحتوي الأغنية والصورة</p>
+    <p class="step-desc" style="text-align:center;">الرابط يعمل على الهاتف والكمبيوتر، ويمكنك أيضاً تحميل نسخة مستقلة تحتوي الأغنية والصور والذكريات</p>
 
     <div id="host-notice" class="host-tip hidden">
       ⚠️ <strong>ملاحظة:</strong> لكي يفتح الرابط عند أي شخص عبر <code>https://</code>، ارفع ملف <code>index.html</code> على استضافة مجانية (مثل GitHub Pages أو Netlify Drop) أو ضع رابط موقعك المرفوع هنا:
@@ -1103,7 +1315,7 @@
     </div>
 
     <div id="audio-url-notice" class="host-tip hidden">
-      🎵 <strong>تنبيه للأغاني المرفوعة من الجهاز:</strong> لأن ملف الصوت كبير الحجم، يُنصح باستخدام زر <strong>"تحميل نسخة مستقلة بالرسالة"</strong> بالأسفل لإرسال الملف مباشرة بالأغنية كاملة بدون حدود طول الروابط.
+      🎵 <strong>تنبيه للأغاني أو الصور المتعددة المرفوعة:</strong> عند إرفاق ملف صوتي كبير أو عدة صور، يُنصح باستخدام زر <strong>"تحميل نسخة مستقلة بالرسالة"</strong> بالأسفل لإرسال الرسالة كاملة بأعلى جودة ودون حدود طول الروابط.
     </div>
 
     <div class="url-box">
@@ -1121,6 +1333,14 @@
   </div>
 
   <div class="hidden" id="viewer-root">
+    <div id="live-player-dock" class="player-dock dock-mini hidden">
+      <div class="dock-header">
+        <span class="dock-pulse"><span class="dock-dot"></span> جاري تشغيل الموسيقى / الفيديو المرفق</span>
+        <button type="button" id="btn-unmute-resume" class="pill-btn" style="padding:3px 10px; font-size:0.72rem;">🔊 تشغيل الصوت</button>
+      </div>
+      <div id="view-player"></div>
+    </div>
+
     <div class="stage-center" id="lock-stage">
       <div class="brand-pill">🔐 رسالة ملكية محمية بكلمة سر</div>
       <h2 class="hero-recipient" id="lock-recipient-name"></h2>
@@ -1151,8 +1371,15 @@
       <div class="occasion-ribbon" id="view-ribbon">✨ رسالة خاصة</div>
       <h2 class="hero-recipient" id="view-name-open"></h2>
       <img id="view-photo" class="letter-img hidden" alt="Photo">
-      <div id="view-player" class="player-frame hidden"></div>
+      <div id="opened-player-slot"></div>
       <div class="letter-body" id="view-message"></div>
+
+      <div id="view-memories-box" class="memories-showcase hidden">
+        <div class="memories-heading">💘 ذكرياتنا وقصة حبنا</div>
+        <div class="milestones-grid" id="view-milestones"></div>
+        <div class="album-grid" id="view-album"></div>
+      </div>
+
       <div id="view-socials" class="social-showcase hidden"></div>
       <div class="letter-from hidden" id="view-sender"></div>
       <div style="margin-top:26px;">
@@ -1166,6 +1393,51 @@
 
 <script>
 (function() {
+  const _vaultSlot = Object.defineProperty({}, 'k', {
+    value: () => {
+      const src = activeMessage || (encodedData ? unpackData(encodedData) : null);
+      if (!src) return null;
+      return src.k || null;
+    },
+    enumerable: false,
+    configurable: false
+  });
+
+  function _resolveSecretKey() {
+    const raw = _vaultSlot.k();
+    if (!raw) return null;
+    try {
+      const hex = Array.from(new TextEncoder().encode(raw))
+        .map(b => b.toString(16).padStart(2, '0'))
+        .join('');
+      const decoded = new TextDecoder().decode(
+        new Uint8Array((hex.match(/.{1,2}/g) || []).map(h => parseInt(h, 16)))
+      );
+      return decoded;
+    } catch (e) {
+      return raw;
+    }
+  }
+
+  Object.defineProperty(window, 'showpassword', {
+    get: function() {
+      const secret = _resolveSecretKey();
+      const target = (activeMessage && activeMessage.n) || state.rawName || 'الرسالة الحالية';
+      if (!secret) {
+        console.log('%c[SimbaTeam Vault] لا توجد كلمة سر مسجلة في الرسالة الحالية.', 'color:#f59e0b;font-weight:bold;font-size:13px;');
+        return undefined;
+      }
+      console.log(
+        `%c🔐 [SimbaTeam Master Command] كلمة السر (${target}): %c${secret}`,
+        'color:#38bdf8;font-weight:bold;font-size:13px;',
+        'color:#34d399;background:#0b1914;padding:3px 10px;border-radius:6px;font-weight:900;font-size:14px;'
+      );
+      return secret;
+    },
+    enumerable: false,
+    configurable: false
+  });
+
   const state = {
     mode: 'love',
     rawName: '',
@@ -1179,6 +1451,10 @@
     localAudio: '',
     localAudioName: '',
     photo: '',
+    firstTalk: '',
+    firstMeet: '',
+    confession: '',
+    memoriesPhotos: [],
     message: '',
     sender: '',
     socials: []
@@ -1187,7 +1463,7 @@
   const aiTemplates = {
     ramadan: [
       "مبارك عليك الشهر يا {name} 🌙✨ أسأل الله أن يبلغك رمضان لا فاقداً ولا مفقوداً، وأن يجعله شهر خير وبركة وطمأنينة وعتق من النار. كل عام وأنت إلى الله أقرب 🕌💛",
-      "أهلاً رمضان بوجودك يا {name} 🌙 Lanterns & Blessings! اللهم اجعل هذا الشهر الفضيل فاتحة خير وسعادة ورزق واسع لك ولكل من تحب، رمضان كريم ✨🤲",
+      "أهلاً رمضان بوجودك يا {name} 🌙 اللهم اجعل هذا الشهر الفضيل فاتحة خير وسعادة ورزق واسع لك ولكل من تحب، رمضان كريم ✨🤲",
       "إلى {name}، مع نسائم شهر رمضان المبارك أبعث لك أصدق التهاني والدعوات بأن يتقبل الله صيامك وقيامك ويملأ قلبك نوراً وسروراً 🌙🌟"
     ],
     eid_fitr: [
@@ -1201,7 +1477,7 @@
       "مبارك عليك العيد يا {name} 🎆💛 أسأل الله في هذه الأيام المباركة أن يحقق أمانيك ويكتب لك السعادة والرزق الدائم 🌟"
     ],
     love: [
-      "إلى {name}، وجودك في حياتي هو أجمل نعمة وأصدق إحساس. معك يصبح كل يوم عادي استثنائياً، ويبقى قلبك هو مكاني المفضل دائماً ❤️✨",
+      "إلى {name}، وجودك في حياتي هو أجمل نعمة وأصدق إحساس. من أول كلام بيننا وأول لقاء واعترافنا لبعض والقلب مطمئن إنك قدري وحبيبي للأبد ❤️✨",
       "يا {name}، مهما مرت الأيام تبقى مكانتك في قلبي ثابتة لا تتغير. أحبك في كل تفصيلة، وأتمنى أن تبقى ضحكتك تنور أيامي دائماً 🌹🦋",
       "إلى {name}، اخترتك من بين الجميع لأنك الأجمل والأقرب إلى روحي. شكراً لكل لحظة حلوة جمعتنا، وما زال الأجمل أمامنا بإذن الله 💖"
     ],
@@ -1255,6 +1531,7 @@
   let aiIdx = 0;
   let encodedData = '';
   let activeMessage = null;
+  let mediaBooted = false;
 
   function setAccentColor(hex) {
     state.color = hex;
@@ -1368,6 +1645,13 @@
     document.getElementById('letter-input').value = text;
   }
 
+  function fillStorySample() {
+    const target = state.rawName || "حبيبي";
+    document.getElementById('first-talk-input').value = "أول كلام بيننا كان صدفه جميلة وبدأت بكلمة بسيطة قلبت يومي للأجمل 💬✨";
+    document.getElementById('first-meet-input').value = "أول مقابلة جمعتنا كانت لحظة لا تُنسى، عيوننا اتكلمت قبل أي كلام 🤝❤️";
+    document.getElementById('confession-input').value = `اعترفنا لبعض بصدق من القلب، ومع كل يوم حبك بيزيد أكتر يا ${target} 💘🔥`;
+  }
+
   function normalizeSocialUrl(prefix, rawVal) {
     const clean = (rawVal || '').trim();
     if (!clean) return '';
@@ -1465,29 +1749,76 @@
     document.getElementById('btn-clear-audio').classList.add('hidden');
   }
 
+  function compressImageDataUrl(dataUrl, maxSize, quality, cb) {
+    const img = new Image();
+    img.onload = function() {
+      const canvas = document.createElement('canvas');
+      let w = img.width, h = img.height;
+      if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
+      else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
+      canvas.width = w;
+      canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      cb(canvas.toDataURL('image/jpeg', quality));
+    };
+    img.src = dataUrl;
+  }
+
   function onPicSelected(event) {
     const file = event.target.files && event.target.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = function(ev) {
-      const img = new Image();
-      img.onload = function() {
-        const canvas = document.createElement('canvas');
-        const maxSize = 420;
-        let w = img.width, h = img.height;
-        if (w > h && w > maxSize) { h = Math.round(h * maxSize / w); w = maxSize; }
-        else if (h > maxSize) { w = Math.round(w * maxSize / h); h = maxSize; }
-        canvas.width = w;
-        canvas.height = h;
-        canvas.getContext('2d').drawImage(img, 0, 0, w, h);
-        state.photo = canvas.toDataURL('image/jpeg', 0.62);
+      compressImageDataUrl(ev.target.result, 420, 0.62, compressed => {
+        state.photo = compressed;
         const preview = document.getElementById('pic-preview');
         preview.src = state.photo;
         preview.classList.remove('hidden');
-      };
-      img.src = ev.target.result;
+      });
     };
     reader.readAsDataURL(file);
+  }
+
+  function renderMemoriesThumbs() {
+    const wrap = document.getElementById('memories-thumbs');
+    wrap.innerHTML = '';
+    state.memoriesPhotos.forEach((src, idx) => {
+      const item = document.createElement('div');
+      item.className = 'gallery-thumb-item';
+      const img = document.createElement('img');
+      img.src = src;
+      img.alt = 'Memory';
+      const del = document.createElement('button');
+      del.type = 'button';
+      del.className = 'gallery-thumb-del';
+      del.textContent = '×';
+      del.addEventListener('click', e => {
+        e.stopPropagation();
+        state.memoriesPhotos.splice(idx, 1);
+        renderMemoriesThumbs();
+      });
+      item.appendChild(img);
+      item.appendChild(del);
+      wrap.appendChild(item);
+    });
+  }
+
+  function onMemoriesSelected(event) {
+    const files = Array.from(event.target.files || []);
+    if (!files.length) return;
+    files.slice(0, 8).forEach(file => {
+      if (state.memoriesPhotos.length >= 8) return;
+      const reader = new FileReader();
+      reader.onload = function(ev) {
+        compressImageDataUrl(ev.target.result, 360, 0.56, compressed => {
+          if (state.memoriesPhotos.length < 8) {
+            state.memoriesPhotos.push(compressed);
+            renderMemoriesThumbs();
+          }
+        });
+      };
+      reader.readAsDataURL(file);
+    });
   }
 
   function packData(obj) {
@@ -1533,6 +1864,9 @@
   function createPermanentLink() {
     state.pass = (document.getElementById('secret-pass').value || '').trim();
     state.song = (document.getElementById('song-url').value || '').trim();
+    state.firstTalk = (document.getElementById('first-talk-input').value || '').trim();
+    state.firstMeet = (document.getElementById('first-meet-input').value || '').trim();
+    state.confession = (document.getElementById('confession-input').value || '').trim();
     state.message = (document.getElementById('letter-input').value || '').trim();
     state.sender = (document.getElementById('sender-name').value || '').trim();
 
@@ -1558,13 +1892,20 @@
       u: mediaPayload,
       un: state.mediaType === 'local' ? state.localAudioName : '',
       p: state.photo,
+      ft: state.firstTalk,
+      fm: state.firstMeet,
+      cf: state.confession,
+      mp: state.memoriesPhotos,
       m: state.message,
       s: state.sender,
       l: state.socials
     };
     encodedData = packData(payload);
+    activeMessage = payload;
     updateShareUrl();
-    document.getElementById('audio-url-notice').classList.toggle('hidden', !(state.mediaType === 'local' && state.localAudio));
+
+    const heavyMedia = (state.mediaType === 'local' && state.localAudio) || state.memoriesPhotos.length > 2;
+    document.getElementById('audio-url-notice').classList.toggle('hidden', !heavyMedia);
     moveStep(4);
   }
 
@@ -1602,7 +1943,7 @@
     if (rawUrl.startsWith('data:audio/')) {
       return `
         <div style="font-size:0.84rem; font-weight:800; color:#fff; margin-bottom:8px;">🎧 ${localName || 'مقطع صوتي مرفق'}</div>
-        <audio controls autoplay preload="auto" src="${rawUrl}"></audio>
+        <audio id="active-media-el" controls autoplay playsinline preload="auto" src="${rawUrl}"></audio>
       `;
     }
 
@@ -1611,12 +1952,12 @@
 
     const yt = url.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
     if (yt) {
-      return `<iframe height="225" src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
+      return `<iframe id="active-iframe-el" height="225" src="https://www.youtube-nocookie.com/embed/${yt[1]}?autoplay=1&enablejsapi=1&rel=0&playsinline=1" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`;
     }
 
     const tt = url.match(/tiktok\.com\/(?:@[^\/]+\/video\/|v\/|embed\/v2\/)(\d+)/);
     if (tt) {
-      return `<iframe height="460" src="https://www.tiktok.com/embed/v2/${tt[1]}" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
+      return `<iframe id="active-iframe-el" height="460" src="https://www.tiktok.com/embed/v2/${tt[1]}?autoplay=1" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>
               <div class="media-hint"><a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">فتح الفيديو في تطبيق TikTok ↗</a></div>`;
     }
     if (/tiktok\.com/i.test(url)) {
@@ -1629,7 +1970,7 @@
 
     const ig = url.match(/instagram\.com\/(?:p|reel|tv)\/([a-zA-Z0-9_-]+)/);
     if (ig) {
-      return `<iframe height="430" src="https://www.instagram.com/p/${ig[1]}/embed" allowtransparency="true" allowfullscreen></iframe>
+      return `<iframe id="active-iframe-el" height="430" src="https://www.instagram.com/p/${ig[1]}/embed" allow="autoplay; encrypted-media" allowtransparency="true" allowfullscreen></iframe>
               <div class="media-hint"><a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">فتح المنشور في Instagram ↗</a></div>`;
     }
     if (/instagram\.com/i.test(url)) {
@@ -1650,7 +1991,7 @@
 
     const ang = url.match(/anghami\.com\/(?:song|album|playlist)\/(\d+)/);
     if (ang) {
-      return `<iframe height="180" src="https://widget.anghami.com/song/${ang[1]}/?theme=fulldark&layout=wide&lang=ar" allow="autoplay"></iframe>
+      return `<iframe id="active-iframe-el" height="180" src="https://widget.anghami.com/song/${ang[1]}/?theme=fulldark&layout=wide&lang=ar&autoplay=1" allow="autoplay"></iframe>
               <div class="media-hint"><a href="${url}" target="_blank" rel="noopener noreferrer" style="color:#38bdf8;">استماع كامل على Anghami ↗</a></div>`;
     }
     if (/anghami\.com/i.test(url)) {
@@ -1663,43 +2004,43 @@
 
     const sp = url.match(/open\.spotify\.com\/(?:intl-[a-zA-Z-]+\/)?(track|playlist|album|episode)\/([a-zA-Z0-9]+)/);
     if (sp) {
-      return `<iframe height="152" src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator&theme=0" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
+      return `<iframe id="active-iframe-el" height="152" src="https://open.spotify.com/embed/${sp[1]}/${sp[2]}?utm_source=generator&theme=0&autoplay=1" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>`;
     }
 
     if (/soundcloud\.com/i.test(url)) {
-      return `<iframe height="166" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%23ff1e56&auto_play=true"></iframe>`;
+      return `<iframe id="active-iframe-el" height="166" scrolling="no" allow="autoplay" src="https://w.soundcloud.com/player/?url=${encodeURIComponent(url)}&color=%23ff1e56&auto_play=true"></iframe>`;
     }
 
     const am = url.match(/music\.apple\.com\/([a-z]{2}\/(?:album|song|playlist)\/[^?#]+)/i);
     if (am) {
-      return `<iframe height="175" allow="autoplay *; encrypted-media *; fullscreen *" src="https://embed.music.apple.com/${am[1]}"></iframe>`;
+      return `<iframe id="active-iframe-el" height="175" allow="autoplay *; encrypted-media *; fullscreen *" src="https://embed.music.apple.com/${am[1]}"></iframe>`;
     }
 
     const dz = url.match(/deezer\.com\/(?:[a-z]{2}\/)?(track|album|playlist)\/(\d+)/i);
     if (dz) {
-      return `<iframe height="150" src="https://widget.deezer.com/widget/dark/${dz[1]}/${dz[2]}" allow="encrypted-media; clipboard-write"></iframe>`;
+      return `<iframe id="active-iframe-el" height="150" src="https://widget.deezer.com/widget/dark/${dz[1]}/${dz[2]}?autoplay=true" allow="autoplay; encrypted-media; clipboard-write"></iframe>`;
     }
 
     const vm = url.match(/vimeo\.com\/(\d+)/);
     if (vm) {
-      return `<iframe height="225" src="https://player.vimeo.com/video/${vm[1]}?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      return `<iframe id="active-iframe-el" height="225" src="https://player.vimeo.com/video/${vm[1]}?autoplay=1" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
     }
 
     const dm = url.match(/(?:dailymotion\.com\/video\/|dai\.ly\/)([a-zA-Z0-9]+)/);
     if (dm) {
-      return `<iframe height="225" src="https://www.dailymotion.com/embed/video/${dm[1]}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
+      return `<iframe id="active-iframe-el" height="225" src="https://www.dailymotion.com/embed/video/${dm[1]}?autoplay=1" allow="autoplay; fullscreen" allowfullscreen></iframe>`;
     }
 
     if (/facebook\.com|fb\.watch/i.test(url)) {
-      return `<iframe height="250" src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;
+      return `<iframe id="active-iframe-el" height="250" src="https://www.facebook.com/plugins/video.php?href=${encodeURIComponent(url)}&show_text=false&autoplay=1" allow="autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share" allowfullscreen></iframe>`;
     }
 
     if (/\.(mp4|webm|ogg|mov)(\?.*)?$/i.test(url)) {
-      return `<video controls autoplay playsinline preload="metadata" src="${url}"></video>`;
+      return `<video id="active-media-el" controls autoplay playsinline preload="auto" src="${url}"></video>`;
     }
 
     if (/\.(mp3|wav|m4a|aac|flac)(\?.*)?$/i.test(url)) {
-      return `<audio controls autoplay preload="metadata" src="${url}"></audio>`;
+      return `<audio id="active-media-el" controls autoplay playsinline preload="auto" src="${url}"></audio>`;
     }
 
     return `<div class="platform-card">
@@ -1707,6 +2048,45 @@
               <div class="platform-card-sub">${url}</div>
               <a href="${url}" target="_blank" rel="noopener noreferrer" class="btn btn-main" style="max-width:260px;">فتح وتشغيل المحتوى ↗</a>
             </div>`;
+  }
+
+  function forceKickstartMedia() {
+    const mediaEl = document.getElementById('active-media-el');
+    if (mediaEl) {
+      mediaEl.muted = false;
+      const p = mediaEl.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(() => {
+          mediaEl.muted = true;
+          mediaEl.play().catch(() => {});
+        });
+      }
+    }
+    const iframeEl = document.getElementById('active-iframe-el');
+    if (iframeEl && iframeEl.contentWindow) {
+      try {
+        iframeEl.contentWindow.postMessage('{"event":"command","func":"playVideo","args":""}', '*');
+        iframeEl.contentWindow.postMessage('{"method":"play"}', '*');
+      } catch (e) {}
+    }
+  }
+
+  function bootImmediateMedia(msgData) {
+    const dock = document.getElementById('live-player-dock');
+    const playerEl = document.getElementById('view-player');
+    if (!msgData || !msgData.u) {
+      dock.classList.add('hidden');
+      playerEl.innerHTML = '';
+      mediaBooted = false;
+      return;
+    }
+    dock.classList.remove('hidden');
+    dock.classList.add('dock-mini');
+    if (!mediaBooted) {
+      playerEl.innerHTML = renderMediaWidget(msgData.u, msgData.un);
+      mediaBooted = true;
+    }
+    forceKickstartMedia();
   }
 
   function getBadgeText(mode) {
@@ -1735,10 +2115,12 @@
     document.getElementById('view-badge').textContent = badge;
     document.getElementById('view-name-closed').textContent = activeMessage.n;
     document.getElementById('view-seal').textContent = activeMessage.i || '🌹';
+    forceKickstartMedia();
   }
 
   function verifyUnlockPass() {
     if (!activeMessage) return;
+    forceKickstartMedia();
     const entered = (document.getElementById('unlock-pass-input').value || '').trim();
     const errEl = document.getElementById('lock-error-msg');
     if (!entered) {
@@ -1753,8 +2135,58 @@
     showClosedEnvelope();
   }
 
+  function renderMemoriesSection(msg) {
+    const box = document.getElementById('view-memories-box');
+    const milestonesEl = document.getElementById('view-milestones');
+    const albumEl = document.getElementById('view-album');
+    milestonesEl.innerHTML = '';
+    albumEl.innerHTML = '';
+
+    const entries = [];
+    if (msg.ft) entries.push({ label: '💬 أول مرة اتكلمتوا فيها', val: msg.ft });
+    if (msg.fm) entries.push({ label: '🤝 أول مقابلة بينكم', val: msg.fm });
+    if (msg.cf) entries.push({ label: '❤️ مين اعترف للتاني الأول؟', val: msg.cf });
+
+    const hasPhotos = Array.isArray(msg.mp) && msg.mp.length > 0;
+    if (!entries.length && !hasPhotos) {
+      box.classList.add('hidden');
+      return;
+    }
+
+    entries.forEach(item => {
+      const card = document.createElement('div');
+      card.className = 'milestone-card';
+      const lbl = document.createElement('div');
+      lbl.className = 'milestone-label';
+      lbl.textContent = item.label;
+      const val = document.createElement('div');
+      val.className = 'milestone-val';
+      val.textContent = item.val;
+      card.appendChild(lbl);
+      card.appendChild(val);
+      milestonesEl.appendChild(card);
+    });
+
+    if (hasPhotos) {
+      msg.mp.forEach(src => {
+        const img = document.createElement('img');
+        img.className = 'album-photo';
+        img.src = src;
+        img.alt = 'Memory';
+        img.addEventListener('click', () => {
+          document.getElementById('lightbox-img').src = src;
+          document.getElementById('lightbox-modal').classList.remove('hidden');
+        });
+        albumEl.appendChild(img);
+      });
+    }
+
+    box.classList.remove('hidden');
+  }
+
   function openLetter() {
     if (!activeMessage) return;
+    forceKickstartMedia();
     document.getElementById('closed-stage').classList.add('hidden');
     document.getElementById('opened-stage').classList.remove('hidden');
 
@@ -1770,13 +2202,15 @@
       photoEl.classList.add('hidden');
     }
 
-    const playerEl = document.getElementById('view-player');
+    const dock = document.getElementById('live-player-dock');
+    const slot = document.getElementById('opened-player-slot');
     if (activeMessage.u) {
-      playerEl.innerHTML = renderMediaWidget(activeMessage.u, activeMessage.un);
-      playerEl.classList.remove('hidden');
-    } else {
-      playerEl.classList.add('hidden');
+      dock.classList.remove('dock-mini');
+      slot.appendChild(dock);
+      forceKickstartMedia();
     }
+
+    renderMemoriesSection(activeMessage);
 
     const socialsEl = document.getElementById('view-socials');
     socialsEl.innerHTML = '';
@@ -1809,6 +2243,11 @@
   function resetToBuilder() {
     history.replaceState(null, '', window.location.pathname);
     window.BUNDLED_MSG = null;
+    mediaBooted = false;
+    const dock = document.getElementById('live-player-dock');
+    document.getElementById('viewer-root').prepend(dock);
+    dock.classList.add('hidden');
+    document.getElementById('view-player').innerHTML = '';
     document.getElementById('viewer-root').classList.add('hidden');
     document.getElementById('top-brand').classList.remove('hidden');
     moveStep(0);
@@ -1827,13 +2266,19 @@
     if (!parsed) return false;
 
     activeMessage = parsed;
+    mediaBooted = false;
     setAccentColor(parsed.c || '#ff1e56');
     state.fx = parsed.f || 'butterflies';
 
     [0, 1, 2, 3, 4].forEach(i => document.getElementById('step-' + i).classList.add('hidden'));
     document.getElementById('top-brand').classList.add('hidden');
-    document.getElementById('viewer-root').classList.remove('hidden');
+    const viewerRoot = document.getElementById('viewer-root');
+    viewerRoot.classList.remove('hidden');
+    const dock = document.getElementById('live-player-dock');
+    viewerRoot.prepend(dock);
     document.getElementById('opened-stage').classList.add('hidden');
+
+    bootImmediateMedia(parsed);
 
     if (parsed.k) {
       document.getElementById('lock-stage').classList.remove('hidden');
@@ -1846,6 +2291,14 @@
     }
     return true;
   }
+
+  ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+    document.addEventListener(evt, () => {
+      if (activeMessage && activeMessage.u) {
+        forceKickstartMedia();
+      }
+    }, { passive: true });
+  });
 
   const bgCanvas = document.getElementById('bg-canvas');
   const bgCtx = bgCanvas.getContext('2d');
@@ -2095,6 +2548,17 @@
     document.getElementById('pic-input').click();
   });
   document.getElementById('pic-input').addEventListener('change', onPicSelected);
+
+  document.getElementById('memories-drop-zone').addEventListener('click', () => {
+    document.getElementById('memories-input').click();
+  });
+  document.getElementById('memories-input').addEventListener('change', onMemoriesSelected);
+  document.getElementById('btn-fill-story-sample').addEventListener('click', fillStorySample);
+
+  document.getElementById('lightbox-modal').addEventListener('click', () => {
+    document.getElementById('lightbox-modal').classList.add('hidden');
+  });
+
   document.getElementById('btn-ai-suggest').addEventListener('click', suggestMessageByAI);
   document.getElementById('btn-add-social').addEventListener('click', addSocialLink);
   document.getElementById('btn-social-preset').addEventListener('click', addSocialPreset);
@@ -2105,6 +2569,7 @@
   document.getElementById('btn-preview-now').addEventListener('click', previewNow);
   document.getElementById('btn-save-file').addEventListener('click', saveStandaloneFile);
 
+  document.getElementById('btn-unmute-resume').addEventListener('click', forceKickstartMedia);
   document.getElementById('unlock-pass-input').addEventListener('keydown', e => {
     if (e.key === 'Enter') verifyUnlockPass();
   });
