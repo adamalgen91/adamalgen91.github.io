@@ -14,7 +14,6 @@
       --cyan: #00f0ff;
       --red: #ff2a6d;
       --gold: #ffd166;
-      --green: #00e676;
       --border: rgba(0, 240, 255, 0.22);
       --glow-cyan: 0 0 18px rgba(0, 240, 255, 0.28);
       --glow-red: 0 0 18px rgba(255, 42, 109, 0.28);
@@ -83,7 +82,6 @@
     .hero h1 {
       font-size: clamp(24px, 4vw, 38px);
       font-weight: 800;
-      letter-spacing: 0.4px;
       background: linear-gradient(90deg, #ffffff, var(--cyan), var(--red));
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
@@ -176,6 +174,11 @@
       font-size: 14px;
       outline: none;
       transition: 0.2s ease;
+    }
+
+    input[type="file"] {
+      padding: 9px 11px;
+      cursor: pointer;
     }
 
     input:focus, select:focus, textarea:focus {
@@ -364,20 +367,23 @@
       margin: 8px 0 14px;
     }
 
-    .platform-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 6px;
-      margin-top: 10px;
+    .local-audio-box {
+      margin-top: 14px;
+      padding: 14px;
+      border-radius: 14px;
+      background: rgba(0, 240, 255, 0.06);
+      border: 1px solid rgba(0, 240, 255, 0.24);
     }
 
-    .pill {
-      font-size: 11.5px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.06);
-      color: var(--muted);
-      border: 1px solid rgba(255, 255, 255, 0.1);
+    .local-audio-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--cyan);
     }
 
     .lock-overlay {
@@ -433,11 +439,10 @@
   <div class="container">
     <section class="hero">
       <div>
-        <div class="badge">⚡ SIMBA EDITION • رسائل ومنصات</div>
+        <div class="badge">⚡ SIMBA STUDIO • رسائل ومنصات وصوتيات</div>
         <h1>منصة الرسائل والوسائط المتكاملة</h1>
         <p>
-          اختر رسائل جاهزة لتهنئة العيد ورمضان والحب والمناسبات، وأضف روابط وفيديوهات وأغاني من
-          TikTok وSnapchat وInstagram وAnghami وYouTube وSpotify وSoundCloud مع معاينة فورية ورابط مشاركة.
+          اختر المنصة أولاً ثم أدخل رابطها، أو ارفع أغنية من جهازك مباشرة، واختر من الرسائل الجاهزة لتهنئة العيد ورمضان والحب والمناسبات مع معاينة فورية.
         </p>
       </div>
       <div class="hero-actions">
@@ -495,22 +500,38 @@
 
         <div class="card">
           <div class="card-title">
-            <span>🎬 إضافة رابط فيديو أو أغنية أو منصة</span>
-            <span class="tag">دعم متعدد المنصات</span>
+            <span>🎧 إضافة أغنية من جهازك</span>
+            <span class="tag">ملف صوتي محلي</span>
+          </div>
+
+          <div>
+            <label for="localAudioInput">اختر ملف أغنية من جهازك (MP3 / WAV / OGG / M4A)</label>
+            <input type="file" id="localAudioInput" accept="audio/*" />
+          </div>
+
+          <div class="btn-group">
+            <button class="btn btn-ghost btn-sm" id="removeLocalAudioBtn">✖ إزالة الأغنية المرفوعة</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">
+            <span>🎬 اختر المنصة أولاً ثم ضع الرابط</span>
+            <span class="tag">اختيار المنصة أولاً</span>
           </div>
 
           <div class="form-row">
             <div>
-              <label for="platformSelect">المنصة أو نوع الرابط</label>
+              <label for="platformSelect">1. اختر المنصة أولاً</label>
               <select id="platformSelect">
-                <option value="auto">اكتشاف تلقائي للرابط (موصى به)</option>
+                <option value="">-- اختر منصة --</option>
                 <option value="tiktok">TikTok (فيديو تيك توك)</option>
                 <option value="snapchat">Snapchat (سناب شات)</option>
-                <option value="instagram">Instagram (ريلز / بوست إنستجرام)</option>
-                <option value="anghami">Anghami (أغاني / ألبومات أنغامي)</option>
-                <option value="youtube">YouTube (فيديو يوتيوب)</option>
-                <option value="spotify">Spotify (أغنية / بلايليست سبوتيفاي)</option>
-                <option value="soundcloud">SoundCloud (مقطع ساوند كلاود)</option>
+                <option value="instagram">Instagram (إنستجرام)</option>
+                <option value="anghami">Anghami (أنغامي)</option>
+                <option value="youtube">YouTube (يوتيوب)</option>
+                <option value="spotify">Spotify (سبوتيفاي)</option>
+                <option value="soundcloud">SoundCloud (ساوند كلاود)</option>
                 <option value="direct_audio">رابط صوت مباشر (.mp3 / .ogg / .wav)</option>
                 <option value="direct_video">رابط فيديو مباشر (.mp4 / .webm)</option>
                 <option value="direct_image">رابط صورة مباشر (.jpg / .png / .webp)</option>
@@ -522,20 +543,9 @@
             </div>
           </div>
 
-          <div>
-            <label for="mediaUrlInput">ضع الرابط هنا</label>
+          <div id="platformUrlBox" style="display:none;margin-top:8px;">
+            <label id="platformUrlLabel" for="mediaUrlInput">2. أدخل الرابط</label>
             <input type="url" id="mediaUrlInput" placeholder="https://..." />
-          </div>
-
-          <div class="platform-pills">
-            <span class="pill">TikTok</span>
-            <span class="pill">Snapchat</span>
-            <span class="pill">Instagram</span>
-            <span class="pill">Anghami</span>
-            <span class="pill">YouTube</span>
-            <span class="pill">Spotify</span>
-            <span class="pill">SoundCloud</span>
-            <span class="pill">MP3 / MP4 / Image</span>
           </div>
 
           <div class="btn-group">
@@ -611,8 +621,10 @@
       password: "",
       unlocked: true,
       mediaUrl: "",
-      mediaPlatform: "auto",
+      mediaPlatform: "",
       mediaTitle: "",
+      localAudioUrl: "",
+      localAudioName: "",
       activeCat: "الكل",
       customTemplates: []
     };
@@ -623,7 +635,10 @@
       occasion: document.getElementById("occasionSelect"),
       pass: document.getElementById("passInput"),
       message: document.getElementById("messageInput"),
+      localAudioInput: document.getElementById("localAudioInput"),
       platform: document.getElementById("platformSelect"),
+      platformUrlBox: document.getElementById("platformUrlBox"),
+      platformUrlLabel: document.getElementById("platformUrlLabel"),
       mediaTitle: document.getElementById("mediaTitleInput"),
       mediaUrl: document.getElementById("mediaUrlInput"),
       templatesContainer: document.getElementById("templatesContainer"),
@@ -639,6 +654,37 @@
       els.toast.classList.add("show");
       clearTimeout(showToast._t);
       showToast._t = setTimeout(() => els.toast.classList.remove("show"), 2400);
+    }
+
+    function clearLocalAudioObjectUrl() {
+      if (state.localAudioUrl && state.localAudioUrl.startsWith("blob:")) {
+        URL.revokeObjectURL(state.localAudioUrl);
+      }
+      state.localAudioUrl = "";
+      state.localAudioName = "";
+      els.localAudioInput.value = "";
+    }
+
+    function updatePlatformFieldUI() {
+      const p = els.platform.value;
+      if (!p) {
+        els.platformUrlBox.style.display = "none";
+        return;
+      }
+      els.platformUrlBox.style.display = "block";
+      const hints = {
+        tiktok: "2. أدخل رابط فيديو TikTok (مثال: https://www.tiktok.com/@user/video/...)",
+        snapchat: "2. أدخل رابط Snapchat",
+        instagram: "2. أدخل رابط Instagram (ريلز أو بوست)",
+        anghami: "2. أدخل رابط أغنية أو ألبوم Anghami",
+        youtube: "2. أدخل رابط فيديو YouTube",
+        spotify: "2. أدخل رابط أغنية أو قائمة Spotify",
+        soundcloud: "2. أدخل رابط مقطع SoundCloud",
+        direct_audio: "2. أدخل رابط ملف صوت مباشر (.mp3 / .ogg / .wav)",
+        direct_video: "2. أدخل رابط ملف فيديو مباشر (.mp4 / .webm)",
+        direct_image: "2. أدخل رابط صورة مباشر (.jpg / .png / .webp)"
+      };
+      els.platformUrlLabel.textContent = hints[p] || "2. أدخل الرابط";
     }
 
     function loadCustomTemplates() {
@@ -727,23 +773,6 @@
       });
     }
 
-    function detectPlatform(url, forced) {
-      if (forced && forced !== "auto") return forced;
-      const u = (url || "").toLowerCase();
-      if (!u) return "none";
-      if (u.includes("tiktok.com")) return "tiktok";
-      if (u.includes("snapchat.com") || u.includes("story.snapchat.com")) return "snapchat";
-      if (u.includes("instagram.com")) return "instagram";
-      if (u.includes("anghami.com") || u.includes("open.anghami.com")) return "anghami";
-      if (u.includes("youtube.com") || u.includes("youtu.be")) return "youtube";
-      if (u.includes("open.spotify.com") || u.includes("spotify.com")) return "spotify";
-      if (u.includes("soundcloud.com")) return "soundcloud";
-      if (/\.(mp3|ogg|wav|m4a|aac)(\?.*)?$/i.test(u)) return "direct_audio";
-      if (/\.(mp4|webm|mov)(\?.*)?$/i.test(u)) return "direct_video";
-      if (/\.(jpg|jpeg|png|gif|webp)(\?.*)?$/i.test(u)) return "direct_image";
-      return "link";
-    }
-
     function extractYouTubeId(url) {
       const m = url.match(/(?:v=|\/shorts\/|\/embed\/|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
       return m ? m[1] : "";
@@ -766,14 +795,26 @@
       return `https://play.anghami.com/${m[1]}/${m[2]}/embed`;
     }
 
-    function renderMediaBlock(rawUrl, forcedPlatform, title) {
+    function renderLocalAudioBlock() {
+      if (!state.localAudioUrl) return "";
+      return `
+        <div class="local-audio-box">
+          <div class="local-audio-head">
+            <span>🎧 ${escapeHtml(state.localAudioName || "أغنية من الجهاز")}</span>
+            <span>ملف محلي</span>
+          </div>
+          <audio controls preload="metadata" src="${escapeHtml(state.localAudioUrl)}" style="width:100%;"></audio>
+        </div>
+      `;
+    }
+
+    function renderMediaBlock(rawUrl, platform, title) {
       const url = (rawUrl || "").trim();
-      if (!url) return "";
+      if (!url || !platform) return "";
       if (!/^https?:\/\//i.test(url)) {
         return `<div class="media-frame-wrap"><div class="media-fallback"><strong>رابط غير مكتمل</strong><p>تأكد أن الرابط يبدأ بـ https:// أو http://</p></div></div>`;
       }
 
-      const platform = detectPlatform(url, forcedPlatform);
       const safeTitle = escapeHtml(title || getPlatformLabel(platform));
       const safeUrl = escapeHtml(url);
 
@@ -855,7 +896,7 @@
           <div class="media-fallback">
             <strong>${getPlatformIcon(platform)} ${safeTitle}</strong>
             <p>
-              منصة <b>${getPlatformLabel(platform)}</b> مضافة على الرسالة. اضغط لفتح الرابط مباشرة في نافذة جديدة.
+              منصة <b>${getPlatformLabel(platform)}</b> مضافة على الرسالة. اضغط لفتح الرابط مباشرة.
             </p>
             <a class="btn btn-cyan btn-sm" href="${safeUrl}" target="_blank" rel="noopener noreferrer">
               ↗ فتح على ${getPlatformLabel(platform)}
@@ -876,8 +917,7 @@
         soundcloud: "SoundCloud",
         direct_audio: "ملف صوتي",
         direct_video: "ملف فيديو",
-        direct_image: "صورة",
-        link: "رابط خارجي"
+        direct_image: "صورة"
       };
       return map[p] || "منصة";
     }
@@ -893,8 +933,7 @@
         soundcloud: "☁️",
         direct_audio: "🎵",
         direct_video: "🎥",
-        direct_image: "🖼️",
-        link: "🔗"
+        direct_image: "🖼️"
       };
       return map[p] || "🔗";
     }
@@ -937,6 +976,7 @@
           <span>${toLine} • ${fromLine}</span>
         </div>
         <div class="preview-message">${escapeHtml(bodyText)}</div>
+        ${renderLocalAudioBlock()}
         ${renderMediaBlock(state.mediaUrl, state.mediaPlatform, state.mediaTitle)}
         ${hasPass ? `<div style="margin-top:14px;"><button class="btn btn-ghost btn-sm" id="lockAgainBtn">🔒 قفل الرسالة</button></div>` : ""}
       `;
@@ -1007,6 +1047,7 @@
       els.platform.value = state.mediaPlatform;
       els.mediaTitle.value = state.mediaTitle;
       els.mediaUrl.value = state.mediaUrl;
+      updatePlatformFieldUI();
     }
 
     function copyText(text, toastMsg) {
@@ -1038,6 +1079,36 @@
         .replace(/'/g, "&#39;");
     }
 
+    els.localAudioInput.addEventListener("change", (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (state.localAudioUrl && state.localAudioUrl.startsWith("blob:")) {
+        URL.revokeObjectURL(state.localAudioUrl);
+      }
+      state.localAudioUrl = URL.createObjectURL(file);
+      state.localAudioName = file.name;
+      renderPreview();
+      showToast(`تم تحميل الأغنية: ${file.name}`);
+    });
+
+    document.getElementById("removeLocalAudioBtn").addEventListener("click", () => {
+      if (!state.localAudioUrl) {
+        showToast("لا توجد أغنية مرفوعة لإزالتها");
+        return;
+      }
+      clearLocalAudioObjectUrl();
+      renderPreview();
+      showToast("تمت إزالة الأغنية");
+    });
+
+    els.platform.addEventListener("change", () => {
+      state.mediaPlatform = els.platform.value;
+      updatePlatformFieldUI();
+      if (state.mediaPlatform && els.mediaUrl.value.trim()) {
+        renderPreview();
+      }
+    });
+
     els.sender.addEventListener("input", (e) => { state.sender = e.target.value; renderPreview(); });
     els.receiver.addEventListener("input", (e) => { state.receiver = e.target.value; renderPreview(); });
     els.occasion.addEventListener("change", (e) => { state.occasion = e.target.value; renderPreview(); });
@@ -1049,18 +1120,25 @@
     els.message.addEventListener("input", (e) => { state.message = e.target.value; renderPreview(); });
 
     document.getElementById("applyMediaBtn").addEventListener("click", () => {
-      state.mediaUrl = els.mediaUrl.value.trim();
+      if (!els.platform.value) {
+        showToast("اختر المنصة أولاً");
+        return;
+      }
       state.mediaPlatform = els.platform.value;
+      state.mediaUrl = els.mediaUrl.value.trim();
       state.mediaTitle = els.mediaTitle.value.trim();
       renderPreview();
-      showToast("تم تحديث الرابط في المعاينة");
+      showToast("تم عرض الرابط في المعاينة");
     });
 
     document.getElementById("clearMediaBtn").addEventListener("click", () => {
       state.mediaUrl = "";
+      state.mediaPlatform = "";
       state.mediaTitle = "";
+      els.platform.value = "";
       els.mediaUrl.value = "";
       els.mediaTitle.value = "";
+      updatePlatformFieldUI();
       renderPreview();
       showToast("تمت إزالة الرابط");
     });
@@ -1070,6 +1148,7 @@
       if (state.occasion) parts.push(state.occasion);
       if (state.receiver.trim()) parts.push(`إلى: ${state.receiver.trim()}`);
       parts.push(state.message.trim());
+      if (state.localAudioName) parts.push(`الأغنية: ${state.localAudioName}`);
       if (state.mediaUrl.trim()) parts.push(`الرابط: ${state.mediaUrl.trim()}`);
       if (state.sender.trim()) parts.push(`من: ${state.sender.trim()}`);
       copyText(parts.join("\n"), "تم نسخ الرسالة كاملة");
@@ -1099,6 +1178,7 @@
     });
 
     document.getElementById("resetBtn").addEventListener("click", () => {
+      clearLocalAudioObjectUrl();
       state.sender = "Simba";
       state.receiver = "";
       state.occasion = "تهنئة عيد 🎉";
@@ -1106,7 +1186,7 @@
       state.password = "";
       state.unlocked = true;
       state.mediaUrl = "";
-      state.mediaPlatform = "auto";
+      state.mediaPlatform = "";
       state.mediaTitle = "";
       syncInputsFromState();
       renderPreview();
